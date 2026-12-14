@@ -1,0 +1,403 @@
+.super-admin-shell {
+  width: 100%;
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  padding-left: 248px;
+}
+
+.super-admin-sidebar {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  width: 248px;
+  height: 100vh;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  background: #e8f3fc;
+  border-right: 1px solid #d4e5f5;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 14px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  z-index: 10;
+  scrollbar-width: none;
+}
+
+.super-admin-sidebar::-webkit-scrollbar,
+.super-admin-nav::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.super-admin-brand {
+  flex: 0 0 auto;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--pms-border, #dbeaf6);
+  margin-bottom: 12px;
+}
+
+.super-admin-brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  display: grid;
+  place-items: center;
+}
+
+.super-admin-brand-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.super-admin-brand-copy strong {
+  display: block;
+  margin: 0;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.super-admin-brand-copy small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.super-admin-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.super-admin-nav-link {
+  height: 44px;
+  flex: 0 0 44px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nav-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  transition: transform 0.16s ease;
+}
+
+.nav-icon-badge svg,
+.super-admin-nav-link svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge-blue { background: #e0f2fe; color: #2563eb; }
+.badge-rose, .badge-pink { background: #fee2e2; color: #f43f5e; }
+.badge-orange { background: #ffedd5; color: #ea580c; }
+.badge-amber, .badge-gold { background: #fef3c7; color: #d97706; }
+.badge-cyan, .badge-sky { background: #e0f2fe; color: #0284c7; }
+.badge-purple, .badge-violet { background: #f3e8ff; color: #9333ea; }
+.badge-green, .badge-mint { background: #dcfce7; color: #16a34a; }
+.badge-red, .badge-coral { background: #fee2e2; color: #ef4444; }
+.badge-teal { background: #ccfbf1; color: #0d9488; }
+.badge-emerald { background: #d1fae5; color: #059669; }
+
+.super-admin-nav-link.nav-color-blue .nav-label { color: #2563eb; }
+.super-admin-nav-link.nav-color-rose .nav-label,
+.super-admin-nav-link.nav-color-pink .nav-label { color: #f43f5e; }
+.super-admin-nav-link.nav-color-orange .nav-label { color: #ea580c; }
+.super-admin-nav-link.nav-color-amber .nav-label,
+.super-admin-nav-link.nav-color-gold .nav-label { color: #d97706; }
+.super-admin-nav-link.nav-color-cyan .nav-label,
+.super-admin-nav-link.nav-color-sky .nav-label { color: #0284c7; }
+.super-admin-nav-link.nav-color-purple .nav-label,
+.super-admin-nav-link.nav-color-violet .nav-label { color: #9333ea; }
+.super-admin-nav-link.nav-color-green .nav-label,
+.super-admin-nav-link.nav-color-mint .nav-label { color: #059669; }
+.super-admin-nav-link.nav-color-red .nav-label,
+.super-admin-nav-link.nav-color-coral .nav-label { color: #ef4444; }
+.super-admin-nav-link.nav-color-teal .nav-label { color: #0d9488; }
+.super-admin-nav-link.nav-color-emerald .nav-label { color: #059669; }
+
+.super-admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.super-admin-nav-link:hover .nav-icon-badge {
+  transform: none;
+}
+
+.super-admin-nav-link.is-active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  border-radius: 12px;
+}
+
+.super-admin-nav-link.is-active .nav-label {
+  color: #ffffff !important;
+}
+
+.super-admin-nav-link.is-active .nav-icon-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.super-admin-nav-link.is-active .nav-icon-badge svg {
+  stroke: #ffffff !important;
+}
+
+.super-admin-sidebar-bottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 12px 4px 4px;
+  border-top: 1px solid #dbeaf6;
+}
+
+.super-admin-collapse-btn {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #d4e5f5;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.super-admin-collapse-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed {
+  padding-left: 112px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-sidebar {
+  width: 112px;
+  padding: 16px 8px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .nav-label,
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-collapse-btn span {
+  display: none;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-copy {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-mark:not(.has-custom-logo) {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  border-radius: 9px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-copy strong {
+  font-size: 15px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-copy small {
+  font-size: 10px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-nav-link {
+  width: 52px;
+  align-self: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .nav-icon-badge {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .nav-icon-badge svg {
+  width: 19px;
+  height: 19px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-nav-link.is-active {
+  border-radius: 12px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-sidebar-bottom {
+  display: flex;
+  justify-content: center;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-collapse-btn {
+  width: 44px;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 18px;
+}
+
+@media (max-width: 900px) {
+  .super-admin-shell {
+    padding-left: 72px;
+  }
+
+  .super-admin-sidebar {
+    width: 72px;
+    padding-inline: 8px;
+  }
+
+  .super-admin-brand div,
+  .super-admin-nav::before,
+  .super-admin-nav-link .nav-label,
+  .super-admin-sidebar-footer div {
+    display: none;
+  }
+
+  .super-admin-brand,
+  .super-admin-nav-link {
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 640px) {
+  :is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell) {
+    display: block;
+    padding-left: 0 !important;
+  }
+
+  .super-admin-sidebar-bottom {
+    display: none;
+  }
+
+  .super-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 248px !important;
+    transform: translateX(-248px);
+    transition: transform 0.28s ease;
+    z-index: 1100;
+  }
+
+  .sidebar-open .super-admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-open .super-admin-brand,
+  .sidebar-open .super-admin-nav-link {
+    justify-content: flex-start;
+  }
+
+  .sidebar-open .super-admin-brand div,
+  .sidebar-open .super-admin-nav::before,
+  .sidebar-open .super-admin-nav-link span,
+  .sidebar-open .super-admin-sidebar-footer div {
+    display: block;
+  }
+}
+
+/* Keep the collapsed sidebar limited to its navigation icons. */
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand-copy {
+  display: none;
+}
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .super-admin-brand {
+  flex-direction: row;
+  justify-content: center;
+  padding: 0 0 8px;
+  gap: 0;
+}
+
+.sidebar-unread-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.super-admin-nav-link.is-active .sidebar-unread-badge {
+  background: #ffffff;
+  color: #2563eb;
+}
+
+:is(.super-admin-shell, .admins-page-shell, .profile-super-admin-shell).sidebar-collapsed .sidebar-unread-badge {
+  display: none;
+}
+

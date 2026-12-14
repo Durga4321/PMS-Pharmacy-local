@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Pharmacist Topbar & Layout Styling
+   Matches AdminTopbar & CMS Console reference design
+   ========================================================================== */
+
+.pharmacist-main {
+  background: transparent !important;
+}
+
+.pharmacist-header {
+  background: #ffffff !important;
+}
+
+.pharmacist-content {
+  padding-top: 0 !important;
+}
+
+.pharmacist-dashboard-container {
+  gap: 14px !important;
+}
+

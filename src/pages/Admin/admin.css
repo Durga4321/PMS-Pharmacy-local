@@ -1,0 +1,1575 @@
+/* ==========================================================================
+   PMS Admin Module Design System
+   Matches the CMS Admin Console reference design & styling tokens
+   ========================================================================== */
+
+/* Core Color Tokens */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  --success: #10b981;
+  --success-light: #ecfdf5;
+
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+
+  --purple: #8b5cf6;
+  --purple-light: #f3e8ff;
+
+  --cyan: #0284c7;
+  --cyan-light: #e0f2fe;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-light: #edf2f7;
+  --border: #e2e8f0;
+}
+
+.admin-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   Heading Card (White enclosed card with blue vertical accent bar)
+   -------------------------------------------------------------------------- */
+.reference-heading-card,
+.admin-heading-card,
+.branch-dashboard-header-redesign {
+  margin: 14px 0 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+  box-sizing: border-box;
+}
+
+.reference-heading-accent,
+.admin-heading-accent {
+  width: 4px;
+  height: 32px;
+  border-radius: 999px;
+  background: #0284c7;
+  flex: 0 0 4px;
+}
+
+.admin-heading-text-wrap {
+  flex: 1 1 auto;
+}
+
+.header-title-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title-badge-row h1,
+.reference-heading-card h1,
+.admin-heading-card h1,
+.branch-dashboard-header-redesign h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.admin-heading-text-wrap p,
+.reference-heading-card p,
+.admin-heading-card p,
+.branch-dashboard-header-redesign p {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.live-status-pill {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* --------------------------------------------------------------------------
+   Top 4 Stat Cards Redesign (CMS reference match)
+   -------------------------------------------------------------------------- */
+.branch-summary-4grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.stat-card-redesign {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.stat-card-redesign:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.stat-card-sales { border-bottom: 3px solid #3b82f6; }
+.stat-card-prescriptions { border-bottom: 3px solid #8b5cf6; }
+.stat-card-lowStock { border-bottom: 3px solid #f59e0b; }
+.stat-card-expiryAlerts { border-bottom: 3px solid #ef4444; }
+
+.stat-card-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+}
+
+.stat-card-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-card-body {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.stat-card-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card-body label {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Panels & Analytics Sections (matching CMS top accent borders)
+   -------------------------------------------------------------------------- */
+.branch-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.branch-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.branch-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.branch-chart-panel {
+  border-top: 3px solid #14b8a6; /* Teal accent like Charts in reference */
+}
+
+.branch-panel:nth-child(2) {
+  border-top: 3px solid #3b82f6; /* Blue accent like Activities in reference */
+}
+
+.branch-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.branch-panel-heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.branch-panel-heading p {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Filter Pills */
+.chart-filter-pills {
+  display: flex;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.chart-filter-pills button {
+  background: transparent;
+  border: none;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.chart-filter-pills button.active {
+  background: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Analytics Empty State */
+.analytics-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.admin-sales-chart {
+  width: 100%;
+  padding: 8px 2px 2px;
+}
+
+.admin-sales-chart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-sales-chart-summary > div { display: grid; gap: 3px; }
+.admin-sales-chart-summary > div > span { color: #64748b; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.admin-sales-chart-summary > div > strong { color: #0f172a; font-size: 25px; line-height: 1.2; }
+
+.admin-sales-chart-scroll {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.admin-sales-chart-scroll:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; border-radius: 6px; }
+.admin-sales-chart-plot { position: relative; display: flex; align-items: stretch; gap: 10px; min-width: max-content; height: 220px; padding: 8px 4px 0; }
+.admin-sales-chart-plot.is-today { min-width: 100%; }
+.admin-sales-chart-grid { position: absolute; inset: 8px 4px 30px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.admin-sales-chart-grid i { display: block; border-top: 1px dashed #e2e8f0; }
+.admin-sales-chart-day { position: relative; z-index: 1; display: flex; flex: 0 0 66px; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; }
+.admin-sales-chart-plot.is-today .admin-sales-chart-day { flex: 1 0 66px; }
+.admin-sales-chart-bar-wrap { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; }
+.admin-sales-chart-value { min-height: 17px; margin-bottom: 5px; color: #64748b; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.admin-sales-chart-bar { width: min(34px, 70%); min-height: 4px; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #34d399, #0d9488); transition: height .2s ease; }
+.admin-sales-chart-bar.is-empty { min-height: 2px; background: #e2e8f0; }
+.admin-sales-chart-label { height: 22px; padding-top: 5px; color: #64748b; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.admin-sales-chart-hint { margin: 5px 0 0; color: #94a3b8; font-size: 11px; text-align: right; }
+
+/* Dashboard shortcuts replace the old full-height data tables. */
+.branch-admin-page .branch-admin-content.is-dashboard .branch-summary-4grid .stat-card-redesign { min-height: 64px; padding: 7px 10px; }
+.branch-admin-page .branch-admin-content.is-dashboard .branch-grid:not(.three) { margin-bottom: 10px; }
+.branch-admin-page .branch-admin-content.is-dashboard .branch-panel { margin-bottom: 0; }
+.branch-admin-page .branch-admin-content.is-dashboard .admin-sales-chart-plot { height: 142px; }
+.branch-admin-page .branch-admin-content.is-dashboard .top-meds-list { gap: 5px; }
+.branch-admin-page .branch-admin-content.is-dashboard .top-med-item { padding: 5px 9px; border-radius: 9px; }
+.branch-admin-page .branch-admin-content.is-dashboard .med-rank { width: 26px; height: 26px; flex-basis: 26px; }
+
+.admin-quick-actions { margin: 0 0 4px; }
+.admin-quick-actions > h2 { margin: 0 0 10px; color: var(--pms-text, #0f172a); font-size: 20px; font-weight: 800; line-height: 1.2; }
+.admin-quick-actions-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.admin-quick-action {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--pms-accent, #b53668) 18%, #fff);
+  border-radius: 15px;
+  background: var(--pms-surface, #fff);
+  color: var(--pms-text, #0f172a);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease, background .16s ease;
+}
+.admin-quick-action:hover { border-color: var(--pms-accent, #b53668); box-shadow: 0 5px 14px color-mix(in srgb, var(--pms-accent, #b53668) 13%, transparent); background: color-mix(in srgb, var(--pms-accent, #b53668) 3%, #fff); transform: translateY(-1px); }
+.admin-quick-action:focus-visible { outline: 2px solid var(--pms-accent, #0d9488); outline-offset: 2px; }
+.admin-quick-action-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--pms-accent, #b53668) 12%, #fff); color: var(--pms-accent-strong, #842146); font-size: 21px; font-weight: 700; line-height: 1; }
+.admin-quick-action-copy { display: grid; min-width: 0; gap: 2px; }
+.admin-quick-action-copy strong { overflow: hidden; color: var(--pms-text, #3b2030); font-size: 13px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.admin-quick-action-copy small { overflow: hidden; color: var(--pms-muted, #806879); font-size: 10px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.admin-quick-action-arrow { margin-left: auto; color: var(--pms-accent-strong, #842146); font-size: 17px; }
+
+@media (min-width: 901px) {
+  .branch-admin-page .branch-admin-content.is-dashboard { padding-top: 8px !important; padding-bottom: 8px !important; }
+  .branch-admin-page:not(.pharmacist-page) .branch-admin-content.is-dashboard > .dashboard-greeting-card { margin-top: 0; margin-bottom: 8px; }
+  .branch-admin-page .branch-admin-content.is-dashboard .branch-summary-4grid { margin-bottom: 8px; }
+  .branch-admin-page .branch-admin-content.is-dashboard .branch-grid:not(.three) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .branch-admin-page .branch-admin-content.is-dashboard .branch-grid:not(.three) > .branch-panel { height: 320px; min-height: 0; overflow: hidden; }
+  .branch-admin-page .branch-admin-content.is-dashboard .analytics-card-body { min-height: 0; }
+  .branch-admin-page .branch-admin-content.is-dashboard .branch-panel-heading { margin-bottom: 8px; padding-bottom: 7px; }
+}
+
+@media (max-width: 1200px) {
+  .admin-quick-actions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .admin-quick-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .admin-quick-actions-grid { grid-template-columns: 1fr; }
+}
+
+.analytics-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.analytics-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.analytics-empty-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.analytics-empty-state h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.analytics-empty-state p {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: #64748b;
+  max-width: 280px;
+}
+
+/* Top Medicines Ranking List */
+.top-meds-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-meds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-med-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.med-rank {
+  font-size: 12px;
+  font-weight: 800;
+  color: #2563eb;
+  background: #eff6ff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+}
+
+.med-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.med-details strong {
+  display: block;
+  font-size: 13px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.med-details small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.med-qty-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons System (Standardized across all Admin screens)
+   -------------------------------------------------------------------------- */
+
+/* Primary Buttons */
+.btn-primary,
+.med-btn-primary,
+.btn-create-sale,
+.branch-panel-heading button,
+.pharmacist-panel .branch-panel-heading button,
+.sa-btn-primary,
+.admin-btn-primary,
+button.btn-primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2563eb !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 8px 16px !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2) !important;
+  transition: all 0.16s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+}
+
+.btn-primary:hover,
+.med-btn-primary:hover,
+.btn-create-sale:hover,
+.branch-panel-heading button:hover,
+.pharmacist-panel .branch-panel-heading button:hover,
+.sa-btn-primary:hover,
+.admin-btn-primary:hover,
+button.btn-primary:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+}
+
+/* Secondary / Ghost / View All Buttons */
+.btn-secondary,
+.med-btn-secondary,
+.btn-table-action,
+.sa-btn-secondary,
+.btn-view-all,
+button.btn-secondary {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  cursor: pointer !important;
+  transition: all 0.16s ease !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+}
+
+.btn-secondary:hover,
+.med-btn-secondary:hover,
+.btn-table-action:hover,
+.sa-btn-secondary:hover,
+.btn-view-all:hover,
+button.btn-secondary:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* Search & Toolbar Buttons */
+.pharmacist-search,
+.admin-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 6px 12px;
+  margin-bottom: 16px;
+}
+
+.pharmacist-search input,
+.admin-search-bar input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.pharmacist-search button,
+.admin-search-bar button {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pharmacist-search button:hover,
+.admin-search-bar button:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Table Icon Action Buttons */
+.action-btn,
+.super-admin-action-button,
+.table-action-btn,
+.branch-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.action-btn.view,
+.super-admin-action-button.view {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #dbeafe;
+}
+.action-btn.view:hover,
+.super-admin-action-button.view:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.action-btn.edit,
+.super-admin-action-button.edit {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+.action-btn.edit:hover,
+.super-admin-action-button.edit:hover {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+
+.action-btn.danger,
+.super-admin-action-button.danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.action-btn.danger:hover,
+.super-admin-action-button.danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   Tables & Status Badges
+   -------------------------------------------------------------------------- */
+.branch-table-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.branch-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.branch-table th {
+  padding: 11px 14px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.branch-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.branch-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* Status Pills */
+.table-status-badge,
+.branch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-success,
+.branch-status.active {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.status-warning,
+.branch-status.near-expiry {
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.status-danger,
+.branch-status.expired {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.status-default {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.table-status-badge.clickable {
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  font-family: inherit;
+}
+.table-status-badge.clickable:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  filter: brightness(0.96);
+}
+.table-status-badge.clickable:active {
+  transform: translateY(0);
+}
+
+.action-btn.status-toggle {
+  transition: all 0.2s ease;
+}
+.action-btn.status-toggle.is-active {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+.action-btn.status-toggle.is-active:hover {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+.action-btn.status-toggle.is-inactive {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.action-btn.status-toggle.is-inactive:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.table-empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px;
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+
+.empty-box-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .branch-summary-4grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .branch-grid.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .branch-admin-main {
+    padding: 0 16px 28px !important;
+  }
+  .branch-admin-header {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .branch-summary-4grid {
+    grid-template-columns: 1fr;
+  }
+  .branch-dashboard-header-redesign,
+  .admin-heading-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pharmacist Separate Screen & Form Styling
+   -------------------------------------------------------------------------- */
+.pharmacist-create-panel {
+  margin-top: 10px;
+}
+
+.pharmacist-screen-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pharmacist-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.pharmacist-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.pharmacist-form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.pharmacist-form-field input,
+.pharmacist-form-field select,
+.pharmacist-form-field textarea {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.16s ease;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.pharmacist-form-field input:focus,
+.pharmacist-form-field select:focus,
+.pharmacist-form-field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.pharmacist-form-field input.has-error {
+  border-color: #ef4444;
+  background: #fffafa;
+}
+
+.pharmacist-form-field .form-error-msg {
+  color: #ef4444;
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.pharmacist-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 8px;
+}
+
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  padding-right: 42px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+  color: #0f172a;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 680px) {
+  .pharmacist-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Override browser default autofill yellow/blue background */
+.pharmacist-form-field input:-webkit-autofill,
+.pharmacist-form-field input:-webkit-autofill:hover,
+.pharmacist-form-field input:-webkit-autofill:focus,
+.pharmacist-form-field input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* Keep Create Pharmacist controls visible on the add/edit screen */
+.pharmacist-create-panel .branch-panel-heading {
+  align-items: center;
+}
+
+.pharmacist-header-submit {
+  flex: 0 0 auto;
+  min-width: 148px;
+  height: 38px;
+}
+
+.pharmacist-form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 14px -16px -14px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .pharmacist-create-panel .branch-panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pharmacist-header-submit,
+  .pharmacist-form-actions .btn-primary,
+  .pharmacist-form-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .pharmacist-form-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Pharmacist create page final layout: footer below fields, not covering data */
+.pharmacist-create-panel {
+  overflow: visible;
+}
+
+.pharmacist-create-panel .pharmacist-screen-form {
+  padding-bottom: 0;
+}
+
+.pharmacist-create-panel .pharmacist-form-actions {
+  position: static !important;
+  bottom: auto !important;
+  z-index: auto !important;
+  margin: 18px 0 0 !important;
+  padding: 14px 0 0 !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+}
+
+.pharmacist-header-submit {
+  display: none !important;
+}
+
+
+/* Keep the create pharmacist form fully visible after adding Branch. */
+.pharmacist-create-panel {
+  width: min(100%, 1160px) !important;
+  max-width: 1160px !important;
+}
+
+.pharmacist-create-panel .pharmacist-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.pharmacist-create-panel .branch-panel-heading {
+  align-items: flex-start;
+}
+
+.pharmacist-create-panel .pharmacist-form-actions {
+  padding-top: 10px !important;
+  margin-top: 12px !important;
+}
+
+@media (max-width: 1180px) {
+  .pharmacist-create-panel .pharmacist-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pharmacist-create-panel .pharmacist-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shared Admin appearance matches the Super Admin theme and spacing. */
+.branch-admin-page .branch-dashboard-header-redesign {
+  background: transparent;
+  border-color: var(--pms-border);
+  box-shadow: none;
+}
+
+.branch-admin-page {
+  --primary: var(--pms-accent);
+  --primary-hover: var(--pms-accent-strong);
+  --primary-light: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface));
+  --text-primary: var(--pms-text);
+  --text-secondary: var(--pms-muted);
+  --border: var(--pms-border);
+}
+.branch-admin-page .branch-admin-main { padding: 0 0 20px !important; }
+.branch-admin-page .branch-admin-header { margin: 0 !important; padding: 0 14px !important; }
+.branch-admin-page .admin-heading-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 78px;
+  margin: 10px 16px 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--pms-border);
+  border-left: 4px solid var(--pms-accent);
+  border-radius: 14px;
+  background: var(--pms-surface) !important;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--pms-text) 5%, transparent);
+}
+.branch-admin-page .admin-heading-card .reference-heading-accent { display: none; }
+.branch-admin-page .admin-heading-card .admin-heading-text-wrap { min-width: 0; flex: 1 1 auto; }
+.branch-admin-page .admin-heading-card h1 { color: var(--pms-text); font-size: 24px; letter-spacing: -.02em; line-height: 1.25; }
+.branch-admin-page .admin-heading-card p { margin: 5px 0 0; color: var(--pms-muted); font-size: 13px; line-height: 1.45; }
+.branch-admin-page .admin-heading-card .admin-heading-action { display: flex; align-items: center; justify-content: flex-end; margin-left: auto; flex: 0 0 auto; }
+.branch-admin-page .branch-admin-content { min-width: 0; margin: 0 16px; padding: 0 0 20px !important; }
+.branch-admin-page .branch-admin-content.is-dashboard { padding: 16px 0 20px !important; }
+.branch-admin-page:not(.pharmacist-page) .branch-admin-content.is-dashboard > .dashboard-greeting-card {
+  margin: 4px 0 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.branch-admin-page .branch-panel { border-radius: 13px; margin-bottom: 12px; }
+
+[data-pms-theme] .branch-admin-page table thead th {
+  color: var(--pms-accent-strong) !important;
+  background: color-mix(in srgb, var(--pms-accent) 8%, var(--pms-surface)) !important;
+  border-color: var(--pms-border);
+}
+
+[data-pms-theme] .branch-admin-page :is(
+  .stat-card-icon-wrap, .summary-card-icon-wrap, .med-summary-icon-container,
+  .stock-summary-icon-container, .sup-summary-icon-wrap, .po-summary-icon-wrap,
+  .presc-summary-icon-wrap, .dispense-summary-icon-wrap, .dispense-card-icon-wrap,
+  .transfer-summary-icon-wrap, .report-card-icon, .med-section-icon,
+  .admin-avatar, .clinic-avatar, .medicine-icon
+) {
+  background: color-mix(in srgb, var(--pms-accent) 18%, var(--pms-surface)) !important;
+  color: var(--pms-accent-strong) !important;
+  border-color: var(--pms-border);
+}
+
+[data-pms-theme] .branch-admin-page :is(
+  .btn-primary, .admin-btn-primary, .sa-btn-primary, .med-btn-primary, .med-btn-save,
+  .btn-create-sale, .po-btn-primary, .presc-btn-primary, .stock-btn-primary,
+  .sup-btn-primary, .transfer-btn-primary, .dispense-btn-primary, .btn-table-action
+) {
+  background: var(--pms-gradient) !important;
+  color: #fff !important;
+  border-color: var(--pms-accent) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--pms-accent) 20%, transparent) !important;
+}
+[data-pms-theme] .branch-admin-page :is(
+  .btn-secondary, .sa-btn-secondary, .med-btn-secondary, .med-btn-cancel,
+  .po-btn-secondary, .presc-btn-secondary, .stock-btn-secondary, .sup-btn-secondary,
+  .transfer-btn-secondary, .dispense-btn-secondary, .report-refresh-btn, .btn-view-all,
+  .nav-tab-btn
+) {
+  color: var(--pms-accent-strong) !important;
+  border-color: var(--pms-border) !important;
+  background: var(--pms-surface) !important;
+}
+[data-pms-theme] .branch-admin-page :is(.nav-tab-btn.active, .nav-tab-btn.is-active) {
+  background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface)) !important;
+  border-color: var(--pms-accent) !important;
+}
+[data-pms-theme] .branch-admin-page .row-action-button:not(.delete):not(.status) {
+  background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface));
+  color: var(--pms-accent-strong);
+  border-color: var(--pms-border);
+}
+[data-pms-theme] .branch-admin-page button:focus-visible { outline: 2px solid var(--pms-accent); outline-offset: 3px; }
+
+/* Dashboard accents and filter controls use the active application palette. */
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .reference-heading-accent {
+  background: var(--pms-accent);
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .branch-dashboard-header-redesign {
+  background: transparent !important;
+  border-color: var(--pms-border);
+  box-shadow: none;
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .branch-panel {
+  border-color: var(--pms-border);
+  border-top-color: var(--pms-accent);
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .branch-panel-heading {
+  border-bottom-color: var(--pms-border);
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .branch-panel-heading button {
+  background: var(--pms-gradient) !important;
+  border-color: var(--pms-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--pms-accent) 20%, transparent) !important;
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .chart-filter-pills {
+  background: color-mix(in srgb, var(--pms-accent) 10%, var(--pms-surface));
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .chart-filter-pills button:not(.active) {
+  background: var(--pms-surface) !important;
+  color: var(--pms-accent-strong) !important;
+  box-shadow: none !important;
+}
+[data-pms-theme] .branch-admin-page .branch-admin-content.is-dashboard .analytics-empty-icon {
+  background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface)) !important;
+  color: var(--pms-accent-strong) !important;
+}
+
+/* Pharmacist filters use the same separate card layout as Medicines. */
+.branch-admin-page .pharmacist-filter-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--pms-border);
+  border-radius: 13px;
+  background: var(--pms-surface);
+}
+.pharmacist-filter-search { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--pms-border); border-radius: 8px; color: var(--pms-muted); }
+.pharmacist-filter-search svg { width: 18px; height: 18px; flex-shrink: 0; }
+.pharmacist-filter-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--pms-text); font-size: 13px; }
+.pharmacist-filter-card select { height: 40px; padding: 0 12px; border: 1px solid var(--pms-border); border-radius: 8px; background: var(--pms-surface); color: var(--pms-text); }
+.pharmacist-filter-search:focus-within { border-color: var(--pms-accent); }
+
+/* Pharmacists card accents follow the active theme. */
+[data-pms-theme] .branch-admin-page .pharmacist-panel {
+  border-color: var(--pms-border);
+  border-top-color: var(--pms-accent);
+}
+[data-pms-theme] .branch-admin-page .pharmacist-panel .branch-panel-heading {
+  border-bottom-color: var(--pms-border);
+}
+[data-pms-theme] .branch-admin-page .pharmacist-panel .branch-table-wrap {
+  border-color: var(--pms-border);
+}
+
+/* Compact Pharmacy Management toolbar with search aligned left. */
+.branch-admin-page .admin-pharmacies-panel .super-admin-module-header {
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+.admin-pharmacies-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+.admin-pharmacies-toolbar .sa-search-wrap { max-width: 100%; }
+.admin-pharmacies-toolbar .sa-search-wrap input { max-width: 100%; }
+
+.branch-admin-page .admin-branches-panel .super-admin-module-header {
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+.admin-branches-search {
+  width: min(360px, 100%);
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--pms-border);
+  border-radius: 10px;
+  background: var(--pms-surface);
+  color: var(--pms-text);
+  font-size: 13px;
+}
+.admin-branches-search:focus-visible { outline: 2px solid var(--pms-accent); outline-offset: 2px; }
+
+/* Keep pharmacist filters and actions inside the table card. */
+.pharmacist-panel .branch-panel-heading { flex-wrap: wrap; gap: 12px; }
+.pharmacist-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.branch-admin-page .pharmacist-panel .pharmacist-filter-card {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+  border-radius: 0;
+  background: transparent;
+}
+.branch-admin-page .pharmacist-panel .pharmacist-filter-search { flex: 1 1 280px; }
+
+.pharmacist-panel .branch-panel-heading > .pharmacist-filter-search { flex: 1 1 260px; }
+.pharmacist-header-actions select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--pms-border);
+  border-radius: 8px;
+  background: var(--pms-surface);
+  color: var(--pms-text);
+  font-size: 13px;
+}
+.pharmacist-load-error { color: #b91c1c; font-size: 13px; }
+
+/* Pharmacist toolbar interactions use soft tints of the selected theme. */
+[data-pms-theme] .branch-admin-page .pharmacist-header-actions button:hover:not(:disabled),
+[data-pms-theme] .branch-admin-page .pharmacist-header-actions button:focus-visible {
+  background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface)) !important;
+  color: var(--pms-accent-strong) !important;
+  border-color: var(--pms-accent) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--pms-accent) 14%, transparent) !important;
+  transform: none !important;
+}
+[data-pms-theme] .branch-admin-page .pharmacist-header-actions button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--pms-accent) 20%, var(--pms-surface)) !important;
+  color: var(--pms-accent-strong) !important;
+  border-color: var(--pms-accent) !important;
+  transform: none !important;
+}
+
+/* Refresh actions belong at the far right of the page heading. */
+.branch-admin-page .admin-heading-action { margin-left: auto; flex: 0 0 auto; }
+.branch-admin-page .page-heading-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--pms-border);
+  border-radius: 9px;
+  background: var(--pms-surface);
+  color: var(--pms-accent-strong);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.branch-admin-page .page-heading-refresh svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }
+.branch-admin-page .page-heading-refresh:hover:not(:disabled) { background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface)); border-color: var(--pms-accent); }
+.branch-admin-page .page-heading-refresh:disabled { opacity: .6; cursor: wait; }
+
+@media (max-width: 640px) {
+  .branch-admin-page .admin-heading-card { align-items: flex-start; flex-wrap: wrap; gap: 12px; padding: 14px; }
+  .branch-admin-page .admin-heading-card .admin-heading-action { width: 100%; justify-content: flex-start; margin-left: 0; }
+  .branch-admin-page .admin-heading-card h1 { font-size: 21px; }
+}
+
+.pharmacist-page .admin-heading-action { margin-left: auto; flex: 0 0 auto; }
+.pharmacist-page .page-heading-refresh {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--pms-border);
+  border-radius: 9px; background: var(--pms-surface); color: var(--pms-accent-strong);
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.pharmacist-page .page-heading-refresh:hover:not(:disabled) { background: color-mix(in srgb, var(--pms-accent) 12%, var(--pms-surface)); }
+.pharmacist-page .page-heading-refresh:disabled { opacity: .6; cursor: wait; }
+
+/* Shared panel and section-heading system based on the Transfer Logs card. */
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel,
+  .dispense-table-panel,
+  .super-admin-module-panel,
+  .settings-section-card,
+  .admin-permissions-panel,
+  .report-results-panel,
+  .reports-panel,
+  .notifications-panel,
+  .pharmacist-panel,
+  .pharmacist-action-card
+) {
+  min-width: 0;
+  color: var(--pms-text);
+  background: var(--pms-surface) !important;
+  border-color: var(--pms-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--pms-text) 5%, transparent) !important;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel-heading,
+  .transfer-record-header,
+  .stock-record-header,
+  .po-record-header,
+  .sup-record-header,
+  .med-catalogue-header,
+  .report-results-header,
+  .admin-permissions-panel-header,
+  .super-admin-module-header
+) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel-heading,
+  .admin-permissions-panel-header,
+  .super-admin-module-header
+) > h2,
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel-heading,
+  .report-results-header,
+  .admin-permissions-panel-header,
+  .super-admin-module-header
+) > div > h2,
+.branch-admin-page .branch-admin-content :is(
+  .transfer-record-header,
+  .stock-record-header,
+  .po-record-header,
+  .sup-record-header,
+  .med-catalogue-header,
+  .report-results-header
+) h2 {
+  margin: 0;
+  color: var(--pms-text);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .dispense-table-panel,
+  .settings-section-card,
+  .admin-permissions-panel,
+  .report-results-panel
+) > h2 {
+  margin: 0 0 14px;
+  color: var(--pms-text);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel-heading button,
+  .transfer-record-header button,
+  .stock-record-header button,
+  .po-record-header button,
+  .sup-record-header button,
+  .med-catalogue-header button,
+  .report-results-header button,
+  .super-admin-module-header button
+) {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .branch-table-wrap,
+  .reports-table-wrap,
+  .medicines-table-wrap,
+  .admins-table-wrap
+) {
+  border-color: var(--pms-border);
+  border-radius: 10px;
+  background: var(--pms-surface);
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .med-toolbar,
+  .stock-record-filters,
+  .transfer-record-filters,
+  .po-record-filters,
+  .sup-record-filters,
+  .med-catalogue-filters,
+  .presc-toolbar,
+  .report-search-toolbar
+) {
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .branch-panel-heading button,
+  .transfer-record-header button,
+  .stock-record-header button,
+  .po-record-header button,
+  .sup-record-header button,
+  .med-catalogue-header button,
+  .report-results-header button,
+  .page-heading-refresh
+) { min-height: 42px; }
+
+@media (max-width: 640px) {
+  .branch-admin-page .branch-admin-content :is(
+    .branch-panel-heading,
+    .transfer-record-header,
+    .stock-record-header,
+    .po-record-header,
+    .sup-record-header,
+    .med-catalogue-header,
+    .report-results-header,
+    .admin-permissions-panel-header,
+    .super-admin-module-header
+  ) { align-items: stretch; }
+  .branch-admin-page .branch-admin-content :is(
+    .transfer-record-header,
+    .stock-record-header,
+    .po-record-header,
+    .sup-record-header,
+    .med-catalogue-header,
+    .report-results-header
+  ) h2 { font-size: 21px; }
+}
+
+/* Enforce the Transfer Logs inner gutter even when a module stylesheet loads later. */
+.branch-admin-page .branch-admin-content .dispense-table-panel {
+  padding: 20px 28px 24px !important;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .transfer-record-header,
+  .stock-record-header,
+  .po-record-header,
+  .sup-record-header,
+  .med-catalogue-header,
+  .report-results-header
+) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+  width: 100%;
+  margin: 0 0 14px !important;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .transfer-record-header,
+  .stock-record-header,
+  .po-record-header,
+  .sup-record-header,
+  .med-catalogue-header,
+  .report-results-header
+) h2 {
+  margin: 0 !important;
+  color: var(--pms-text) !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .transfer-record-header .transfer-btn,
+  .stock-record-header .stock-btn,
+  .po-record-header .po-btn,
+  .sup-record-header .sup-btn,
+  .med-catalogue-header .med-btn,
+  .report-results-header button
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  flex: 0 0 auto;
+}
+
+.branch-admin-page .branch-admin-content :is(
+  .transfer-record-header .transfer-action-btns,
+  .stock-record-header .stock-action-btns,
+  .po-record-header .po-record-actions,
+  .sup-record-header .sup-record-actions,
+  .med-catalogue-header .med-catalogue-actions
+) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 0 0 auto;
+  margin-left: auto !important;
+}
+
+@media (max-width: 640px) {
+  .branch-admin-page .branch-admin-content .dispense-table-panel {
+    padding: 16px !important;
+  }
+  .branch-admin-page .branch-admin-content :is(
+    .transfer-record-header,
+    .stock-record-header,
+    .po-record-header,
+    .sup-record-header,
+    .med-catalogue-header,
+    .report-results-header
+  ) { align-items: stretch !important; }
+  .branch-admin-page .branch-admin-content :is(
+    .transfer-record-header .transfer-btn,
+    .stock-record-header .stock-btn,
+    .po-record-header .po-btn,
+    .sup-record-header .sup-btn,
+    .med-catalogue-header .med-btn
+  ) { width: 100%; }
+}

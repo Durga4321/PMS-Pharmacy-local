@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Admin Topbar Styling
+   Matches the CMS Admin Console reference topbar design
+   ========================================================================== */
+
+.branch-admin-main {
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  padding: 0 32px 40px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  box-sizing: border-box;
+}
+
+.branch-admin-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.branch-admin-main::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.branch-admin-content {
+  padding-top: 16px;
+}
+
+/* Sticky Header */
+.branch-admin-header {
+  height: 76px;
+  min-height: 76px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf2f7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px 0 24px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  margin: 0 -32px;
+}
+
+.branch-admin-menu {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  flex: 0 0 auto;
+}
+
+.branch-admin-menu:hover {
+  background: #f1f5f9;
+}
+
+.branch-admin-icon {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 20px;
+  height: 20px;
+}
+
+.branch-admin-top-search {
+  position: relative;
+  height: 48px;
+  width: min(840px, calc(100% - 240px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid #edf2f7;
+  border-radius: 14px;
+  background: #f1f5f9;
+  color: #64748b;
+  flex: 1 1 auto;
+  transition: all 0.16s ease;
+}
+
+.branch-admin-top-search:focus-within {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.branch-admin-top-search .branch-admin-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.branch-admin-top-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+}
+
+.branch-admin-top-search input::placeholder {
+  color: #64748b;
+}
+
+.search-shortcut-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 20px;
+  flex: 0 0 auto;
+}
+
+.branch-admin-notification {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #edf2f7;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.16s ease;
+  flex: 0 0 44px;
+}
+
+.branch-admin-notification:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.branch-admin-notification .branch-admin-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.unread-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.branch-admin-header .user-profile-chip,
+.branch-admin-header .admin-profile {
+  display: flex;
+  align-items: center;
+}

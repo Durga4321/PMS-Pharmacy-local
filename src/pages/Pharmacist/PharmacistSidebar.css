@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Pharmacist Sidebar Styling
+   Matches AdminSidebar & CMS Console reference design
+   ========================================================================== */
+
+.pharmacist-page {
+  min-height: 100vh;
+  width: 100%;
+  display: block;
+  padding-left: 248px;
+  overflow-x: hidden;
+  background: 
+    radial-gradient(ellipse 70% 55% at 90% 12%, rgba(186, 230, 253, 0.7) 0%, rgba(199, 240, 255, 0.4) 40%, transparent 75%),
+    radial-gradient(ellipse 60% 45% at 95% 45%, rgba(167, 243, 208, 0.3) 0%, rgba(207, 250, 254, 0.25) 35%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 20% 0%, rgba(219, 234, 254, 0.55) 0%, transparent 65%),
+    linear-gradient(145deg, #f2f8fe 0%, #ebf5fc 45%, #e1effa 100%) !important;
+  background-attachment: fixed !important;
+  color: #0f172a;
+  transition: padding-left 0.2s ease;
+  box-sizing: border-box;
+}
+
+.pharmacist-page.sidebar-collapsed {
+  padding-left: 72px !important;
+}
+
+.pharmacist-sidebar {
+  width: 248px;
+  height: 100vh;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  background: #e8f3fc !important;
+  border-right: 1px solid #d4e5f5 !important;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 14px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  z-index: 100;
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.02) !important;
+  scrollbar-width: none;
+}
+
+.pharmacist-sidebar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Keep the brand fixed and let navigation use the space freed by the footer. */
+.pharmacist-sidebar .branch-admin-brand { flex-shrink: 0; }
+.pharmacist-sidebar .branch-admin-nav {
+  min-height: 0;
+  padding-bottom: 8px;
+  justify-content: flex-start;
+}
+
+.pharmacist-page.sidebar-collapsed .pharmacist-sidebar {
+  width: 72px !important;
+  padding: 16px 8px !important;
+}
+
+.pharmacist-page.sidebar-collapsed .branch-admin-brand-copy,
+.pharmacist-page.sidebar-collapsed .nav-label {
+  display: none !important;
+}
+
+.pharmacist-page.sidebar-collapsed .branch-admin-brand {
+  justify-content: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.pharmacist-page.sidebar-collapsed .branch-admin-nav-link {
+  justify-content: center !important;
+  padding: 8px !important;
+}
+
+@media (max-width: 1024px) {
+  .pharmacist-page {
+    padding-left: 0 !important;
+  }
+
+  .pharmacist-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pharmacist-page.branch-admin-sidebar-open .pharmacist-sidebar,
+  .pharmacist-page.sidebar-open .pharmacist-sidebar {
+    transform: translateX(0);
+  }
+}
+

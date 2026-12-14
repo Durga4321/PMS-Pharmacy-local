@@ -1,0 +1,322 @@
+.super-admin-main {
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  padding: 0 20px 28px;
+  scrollbar-width: none;
+}
+
+.super-admin-main::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.super-admin-topbar {
+  height: 82px;
+  min-height: 82px;
+  width: 100%;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px 0 20px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.super-admin-topbar-menu {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  flex: 0 0 auto;
+}
+
+.super-admin-topbar-menu:hover {
+  background: #f1f5f9;
+}
+
+.super-admin-topbar-menu .super-admin-icon,
+.super-admin-topbar-search .super-admin-icon,
+.super-admin-topbar-notification .super-admin-icon {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.super-admin-topbar-menu .super-admin-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.super-admin-topbar-search {
+  position: relative;
+  height: 48px;
+  width: min(840px, calc(100% - 240px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid #edf2f7;
+  border-radius: 14px;
+  background: #f1f5f9;
+  color: #64748b;
+  flex: 1 1 auto;
+}
+
+.super-admin-topbar-search .super-admin-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.super-admin-topbar-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 15px;
+}
+
+.super-admin-topbar-search input::placeholder {
+  color: #64748b;
+}
+
+.super-admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 20px;
+  flex: 0 0 auto;
+}
+
+.super-admin-topbar-notification {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #edf2f7;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.16s ease;
+  flex: 0 0 44px;
+}
+
+.super-admin-topbar-notification:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.super-admin-topbar-notification .super-admin-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.super-admin-topbar-notification b {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.super-admin-topbar .user-profile-chip,
+.super-admin-topbar .admin-profile {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid #dbe3ed;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: none;
+}
+
+.super-admin-topbar .user-profile-avatar,
+.super-admin-topbar .profile-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #dff3f3;
+  color: #0f766e;
+  font-weight: 800;
+}
+
+.super-admin-topbar .user-profile-dropdown {
+  width: 100%;
+  min-width: 220px;
+}
+
+.super-admin-topbar .user-profile-head strong,
+.super-admin-topbar .user-profile-head-copy > span,
+.super-admin-topbar .user-profile-menu-copy b,
+.super-admin-topbar .user-profile-menu-copy small {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.super-admin-topbar .user-profile-online-dot,
+.super-admin-topbar .profile-avatar::after {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .super-admin-topbar {
+    padding: 0 14px;
+  }
+
+  .super-admin-topbar-menu {
+    display: grid;
+  }
+
+  .super-admin-topbar-search {
+    width: 100%;
+    height: 46px;
+  }
+
+  .super-admin-topbar .profile-copy,
+  .super-admin-topbar .user-profile-copy {
+    display: none;
+  }
+}
+
+
+/* Shared blue profile and notification controls */
+.super-admin-topbar-right { gap: 20px; }
+.super-admin-topbar-notification {
+  width: 70px;
+  height: 70px;
+  border: 1px solid #e0e9f3;
+  border-radius: 50%;
+  background: #f8fbff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+.super-admin-topbar .user-profile-chip,
+.super-admin-topbar .admin-profile { min-height: 62px; }
+.super-admin-topbar .user-profile-avatar,
+.super-admin-topbar .profile-avatar { border-radius: 50%; }
+.super-admin-topbar .user-profile-online-dot { display: block; }
+.super-admin-topbar .user-profile-chip,
+.super-admin-topbar .admin-profile {
+  min-width: 112px;
+  height: 62px;
+  border: 4px solid #92c5ff;
+  border-radius: 999px;
+  background: #d7eaff;
+  color: #0d2745;
+  box-shadow: 0 0 0 5px rgba(147, 197, 253, 0.28);
+}
+.super-admin-topbar .user-profile-avatar,
+.super-admin-topbar .profile-avatar {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 35% 25%, #88b8ff 0, #527df2 44%, #3159db 100%);
+  color: #ffffff;
+  font-size: 16px;
+}
+
+/* Keep shared navbar controls stable when switching Super Admin routes. */
+.super-admin-topbar {
+  flex-shrink: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.4;
+}
+
+.super-admin-topbar .super-admin-topbar-right {
+  flex: 0 0 auto;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.super-admin-topbar .user-profile-wrap { flex: 0 0 auto; }
+
+.super-admin-topbar .user-profile-chip {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  flex: 0 0 280px;
+  gap: 8px;
+}
+
+.super-admin-topbar .user-profile-avatar-shell {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+
+.super-admin-topbar .user-profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.super-admin-topbar .user-profile-copy :is(strong, em) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.super-admin-topbar .super-admin-topbar-search {
+  min-width: 0;
+  max-width: none;
+}
+
+.super-admin-topbar .super-admin-topbar-search input { min-width: 0; width: 100%; }
+
+@media (max-width: 700px) {
+  .super-admin-topbar .user-profile-chip {
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    flex-basis: 64px;
+    gap: 4px;
+  }
+}
+
+.super-admin-topbar .super-admin-topbar-menu {
+  display: inline-flex;
+  color: var(--pms-accent-strong, #334155);
+}
+.super-admin-topbar .super-admin-topbar-menu:focus-visible {
+  outline: 2px solid var(--pms-accent, #2563eb);
+  outline-offset: 2px;
+}

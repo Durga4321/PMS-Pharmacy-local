@@ -1,0 +1,1091 @@
+/* ==========================================================================
+   Super Admin Dashboard Reference Styling
+   Matches the exact design of the CMS / PMS Super Admin console reference
+   ========================================================================== */
+
+.reference-dashboard {
+  background: 
+    radial-gradient(ellipse 70% 55% at 90% 12%, rgba(186, 230, 253, 0.7) 0%, rgba(199, 240, 255, 0.4) 40%, transparent 75%),
+    radial-gradient(ellipse 60% 45% at 95% 45%, rgba(167, 243, 208, 0.3) 0%, rgba(207, 250, 254, 0.25) 35%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 20% 0%, rgba(219, 234, 254, 0.55) 0%, transparent 65%),
+    linear-gradient(145deg, #f2f8fe 0%, #ebf5fc 45%, #e1effa 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+body.dashboard-scroll-page {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+body.dashboard-scroll-page #root {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+}
+
+.reference-dashboard.super-admin-shell {
+  width: 100%;
+  display: block;
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+  padding-left: 248px;
+  box-sizing: border-box;
+  transition: padding-left 0.2s ease;
+}
+
+.reference-dashboard.super-admin-shell.sidebar-collapsed {
+  padding-left: 112px;
+}
+
+.dashboard-scroll-page {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.reference-dashboard .super-admin-main {
+  height: auto !important;
+  min-height: 100vh;
+  display: block !important;
+  overflow: visible !important;
+  overflow-x: hidden;
+  padding: 0 20px 24px !important;
+  background: transparent;
+}
+
+/* Keep dashboard content slightly inset while the navbar remains edge-to-edge. */
+.reference-dashboard .dashboard-hero-card,
+.reference-dashboard .reference-message,
+.reference-dashboard .reference-stats-three,
+.reference-dashboard .reference-main-grid,
+.reference-dashboard .reference-directory,
+.reference-dashboard .reference-bottom-stats {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Heading Card (matches white enclosed card with blue left accent bar)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Heading Card (Hero banner with light blue gradient & graphic)
+   -------------------------------------------------------------------------- */
+.dashboard-hero-card {
+  margin: 6px 0 10px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #ebf5ff 50%, #dbeafe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.05);
+}
+
+.dashboard-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-hero-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+}
+
+.dashboard-hero-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.dashboard-hero-left h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.dashboard-hero-left p {
+  margin: 1px 0 0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-hero-illustration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-clinic-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-script-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Comic Sans MS', 'Caveat', cursive, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1d4ed8;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.reference-message {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  margin: 14px 0;
+  font-size: 13px;
+}
+
+.reference-message.error {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+/* --------------------------------------------------------------------------
+   Top Three Stat Cards (Pharmacies, Admins, Revenue Summary)
+   -------------------------------------------------------------------------- */
+.reference-stats-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-link {
+  cursor: pointer;
+  user-select: none;
+}
+
+.stat-card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+}
+
+.stat-icon-wrap.mint {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.stat-icon-wrap.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.stat-icon-wrap.amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1 1 auto;
+}
+
+.stat-content strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-content span {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  transition: transform 0.15s ease;
+}
+
+.stat-arrow-btn.mint { background: #e6fffa; color: #059669; }
+.stat-arrow-btn.blue { background: #eff6ff; color: #2563eb; }
+.stat-arrow-btn.amber { background: #fffbeb; color: #d97706; }
+
+.stat-card:hover .stat-arrow-btn {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Main Two-Column Section (Charts on Left, Activities on Right)
+   -------------------------------------------------------------------------- */
+.reference-main-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.reference-card-charts,
+.reference-card-activities {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+}
+
+/* Left: Charts & Statistics */
+.charts-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.charts-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.charts-header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  margin-top: 1px;
+}
+
+.charts-header-icon.blue { background: #dbeafe; color: #2563eb; }
+.charts-header-icon.purple { background: #f3e8ff; color: #9333ea; }
+.charts-header-icon.teal { background: #ccfbf1; color: #0d9488; }
+.charts-header-icon.amber { background: #fef3c7; color: #d97706; }
+
+/* Active Subscriptions & Revenue Generated Card */
+.dashboard-sub-rev-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.dashboard-sub-rev-kpi-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sub-rev-kpi-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  user-select: none;
+}
+
+.sub-rev-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.sub-rev-kpi-card.kpi-teal {
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+}
+
+.sub-rev-kpi-card.kpi-teal:hover {
+  border-color: #99f6e4;
+}
+
+.sub-rev-kpi-card.kpi-amber {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+}
+
+.sub-rev-kpi-card.kpi-amber:hover {
+  border-color: #fde68a;
+}
+
+.sub-rev-kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sub-rev-kpi-card.kpi-teal .sub-rev-kpi-icon {
+  background: #14b8a6;
+  color: #ffffff;
+}
+
+.sub-rev-kpi-card.kpi-amber .sub-rev-kpi-icon {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+.sub-rev-kpi-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sub-rev-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.sub-rev-kpi-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sub-rev-kpi-value small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.sub-rev-kpi-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub-rev-kpi-card.kpi-teal .sub-rev-kpi-meta {
+  color: #0d9488;
+}
+
+.sub-rev-kpi-card.kpi-amber .sub-rev-kpi-meta {
+  color: #b45309;
+}
+
+/* Subscription Plans Breakdown Table */
+.dashboard-sub-breakdown {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sub-breakdown-title-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sub-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
+
+.sub-breakdown-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.sub-breakdown-row:hover {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.sub-plan-col {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub-plan-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sub-plan-dot.mint { background: #10b981; }
+.sub-plan-dot.teal { background: #0d9488; }
+.sub-plan-dot.purple { background: #8b5cf6; }
+
+.sub-count-col {
+  color: #475569;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.sub-rate-col {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sub-revenue-col {
+  text-align: right;
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 11.5px;
+}
+
+.charts-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.charts-header p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.reference-card-btn {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.reference-card-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #2563eb;
+}
+
+.chart-svg-container {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  margin-top: 10px;
+}
+
+.chart-svg-graphic {
+  width: 100%;
+  height: 125px;
+}
+
+.chart-yaxis-values {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.chart-xaxis-labels {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.chart-xaxis-labels span {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Right: Recent Activities */
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activity-item-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.activity-item-card:hover {
+  border-color: #cbd5e1;
+}
+
+.activity-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.activity-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+}
+
+.activity-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.activity-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+}
+
+.activity-info strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-info small {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-time {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+}
+
+.card-header-icon.blue { background: #dbeafe; color: #2563eb; }
+.card-header-icon.purple { background: #f3e8ff; color: #9333ea; }
+
+/* --------------------------------------------------------------------------
+   Secondary Sections: Directory Tables & Expiry Alerts
+   -------------------------------------------------------------------------- */
+.reference-directory {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.reference-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.reference-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reference-card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.reference-card header p {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.reference-card header button {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.reference-card header button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #2563eb;
+}
+
+.reference-table-wrap {
+  margin-top: 8px;
+  width: 100%;
+  max-height: 200px;
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.reference-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.reference-table th,
+.reference-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 11px;
+  text-align: center;
+}
+
+.reference-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reference-status {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.reference-status.inactive {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.reference-status.low {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.reference-status.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.expiry-card {
+  margin-top: 14px;
+}
+
+/* Bottom Stats Grid */
+.reference-stats.reference-bottom-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.reference-bottom-stats article {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.reference-bottom-stats article i {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.reference-bottom-stats article strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.reference-bottom-stats article span {
+  display: block;
+  margin-top: 1px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .reference-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-stats-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reference-bottom-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .reference-dashboard .super-admin-main {
+    padding: 0 16px 28px !important;
+  }
+
+  .reference-stats-three {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-bottom-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-heading-card {
+    margin: 16px 0;
+  }
+
+  .chart-xaxis-labels {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+}
+
+/* Use the same outer card edges as Admin Management. */
+.reference-dashboard :is(.dashboard-hero-card, .reference-message, .reference-stats-three, .reference-main-grid, .reference-directory, .reference-bottom-stats) {
+  margin-left: 0;
+  margin-right: 0;
+}
+.reference-dashboard .dashboard-hero-card { margin-top: 20px; margin-bottom: 16px; border-radius: 13px; }
+
+/* Fit the desktop dashboard into the viewport by sizing its card rows. */
+@media (min-width: 901px) and (min-height: 480px) {
+  body.dashboard-scroll-page,
+  body.dashboard-scroll-page #root,
+  .reference-dashboard.super-admin-shell {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .reference-dashboard .super-admin-main {
+    height: 100dvh !important;
+    min-height: 0;
+    display: grid !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 20px 20px !important;
+    overflow: hidden !important;
+  }
+
+  .reference-dashboard .dashboard-hero-card {
+    margin: 4px 16px 0;
+    min-height: 0;
+    padding: 4px 12px;
+  }
+
+  .reference-dashboard .hero-clinic-illustration > svg {
+    width: 96px;
+    height: 48px;
+  }
+
+  .reference-dashboard .reference-stats-three {
+    margin: 0 16px;
+    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reference-dashboard .stat-card {
+    min-height: 0;
+    padding: 8px 12px;
+  }
+
+  .reference-dashboard .reference-main-grid {
+    min-height: 0;
+    margin: 0 16px;
+    gap: 12px;
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .reference-dashboard :is(.reference-card-charts, .reference-card-activities) {
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reference-dashboard .reference-message {
+    margin: 0 16px;
+  }
+
+  .reference-dashboard .charts-header {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .reference-dashboard .chart-svg-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reference-dashboard .chart-svg-graphic {
+    flex: 1;
+    min-height: 0;
+    height: 0;
+  }
+
+  .reference-dashboard .chart-yaxis-values {
+    height: calc(100% - 30px);
+  }
+
+  .reference-dashboard .chart-xaxis-labels {
+    flex: 0 0 auto;
+  }
+
+  .reference-dashboard .activities-list { gap: 8px; }
+  .reference-dashboard .activity-item-card { padding: 8px 10px; }
+
+  .reference-dashboard .dashboard-greeting-logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .reference-dashboard .stat-icon-wrap {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .reference-dashboard .stat-content strong { font-size: 20px; }
+  .reference-dashboard .stat-content span { font-size: 12px; }
+
+  .reference-dashboard .dashboard-sub-rev-body {
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .reference-dashboard .sub-rev-kpi-card {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .reference-dashboard .sub-rev-kpi-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .reference-dashboard .sub-rev-kpi-value {
+    font-size: 16px;
+  }
+  .reference-dashboard .dashboard-sub-breakdown {
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .reference-dashboard .sub-breakdown-row {
+    padding: 3px 6px;
+  }
+}
+
+/* Revenue scale and activity states follow the selected dashboard theme. */
+.reference-dashboard .chart-svg-container { padding-left: 64px; }
+.reference-dashboard .chart-yaxis-values { width: 60px; font-size: 10px; color: var(--pms-muted, #64748b); }
+.reference-dashboard .chart-xaxis-labels { padding-left: 0; gap: 8px; }
+.reference-dashboard .chart-xaxis-labels span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--pms-muted, #64748b); }
+.reference-dashboard .dashboard-card-state { margin: auto; padding: 16px; text-align: center; color: var(--pms-muted, #64748b); font-size: 12px; }
+.reference-dashboard :is(.charts-header-icon.blue, .activity-badge) { color: var(--pms-accent, #2563eb); background: color-mix(in srgb, var(--pms-accent, #2563eb) 12%, var(--pms-surface, #fff)); }
+.reference-dashboard .activities-list { min-height: 0; overflow-y: auto; }
+
+/* Use the activity panel's available space for every returned event. */
+.reference-dashboard .activities-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.reference-dashboard .activity-item-card {
+  flex-shrink: 0;
+}
+
+@media (min-width: 901px) and (min-height: 480px) {
+  .reference-dashboard .super-admin-main {
+    padding-bottom: 8px !important;
+  }
+
+  .reference-dashboard .reference-main-grid {
+    margin-bottom: 0;
+  }
+
+  .reference-dashboard .reference-card-activities {
+    padding-bottom: 8px;
+    overflow: hidden;
+  }
+}
