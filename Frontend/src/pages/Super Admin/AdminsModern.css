@@ -305,16 +305,16 @@
 }
 
 .admins-table-search {
-  flex: 1;
-  max-width: 560px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 52px;
-  background: var(--admins-panel);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 14px;
-  padding: 0 14px;
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    background: var(--pms-surface, #ffffff);
+    border: 1px solid var(--pms-border, #cbd5e1);
+    border-radius: 14px;
+    padding: 0 14px;
 }
 
 .admins-filter-button {

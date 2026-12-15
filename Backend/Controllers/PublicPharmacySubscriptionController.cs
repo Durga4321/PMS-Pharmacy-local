@@ -179,7 +179,6 @@ public sealed class PublicPharmacySubscriptionController(
                             orderId = existingOrder.Id,
                             paymentSessionId = existingOrder.SessionId,
                             returnToken = retryToken,
-                            environment = await gateway.CheckoutModeAsync(ct)
                             environment = creds is not null
                                 ? PharmacySubscriptionCashfree.ToCheckoutMode(creds.Environment)
                                 : gateway.CheckoutMode
