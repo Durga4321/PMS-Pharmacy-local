@@ -98,7 +98,6 @@ const PharmacistBills = lazyWithRetry(() => import('./pages/Pharmacist/Bills'))
 const PharmacistReturns = lazyWithRetry(() => import('./pages/Pharmacist/Returns'))
 const PharmacistReports = lazyWithRetry(() => import('./pages/Pharmacist/Reports'))
 const PharmacistNotifications = lazyWithRetry(() => import('./pages/Pharmacist/Notifications'))
-const PharmacistSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/Settings'))
 const PharmacistAccountSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/AccountSettings'))
 const PharmacistSecuritySettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/SecuritySettings'))
 const PharmacistNotificationSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/NotificationSettings'))
@@ -239,7 +238,7 @@ function App() {
             <Route path="/pharmacist/payments" element={<Navigate to="/pharmacist/bills" replace />} />
             <Route path="/pharmacist/returns" element={<PharmacistReturns />} />
             <Route path="/pharmacist/reports" element={<PharmacistReports />} />
-            <Route path="/pharmacist/settings" element={<PharmacistProtectedRoute><PharmacistSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings" element={<PharmacistProtectedRoute><Navigate to="/pharmacist/settings/account" replace /></PharmacistProtectedRoute>} />
             <Route path="/pharmacist/settings/account" element={<PharmacistProtectedRoute><PharmacistAccountSettings /></PharmacistProtectedRoute>} />
             <Route path="/pharmacist/settings/security" element={<PharmacistProtectedRoute><PharmacistSecuritySettings /></PharmacistProtectedRoute>} />
             <Route path="/pharmacist/settings/notifications" element={<PharmacistProtectedRoute><PharmacistNotificationSettings /></PharmacistProtectedRoute>} />

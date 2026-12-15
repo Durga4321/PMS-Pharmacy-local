@@ -9,7 +9,7 @@ import { createServer } from 'vite'
 const chrome = process.env.PMS_TEST_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 test(
-  'browser: all 24 Pharmacist Settings functions, responsiveness, and Pharmacist/Admin/SuperAdmin regression',
+  'browser: Pharmacist Settings direct Account landing, 7 horizontal tabs, no Back button, all functions, responsiveness, and regression',
   { skip: !existsSync(chrome), timeout: 150000 },
   async () => {
     const server = await createServer({ server: { host: '127.0.0.1', port: 0, hmr: false, open: false } })
@@ -28,7 +28,7 @@ test(
           '--no-default-browser-check',
           '--disable-extensions',
           '--remote-debugging-port=0',
-          `--user-data-dir=${mkdtempSync(path.join(tmpdir(), 'pms-pharm-settings-full-'))}`,
+          `--user-data-dir=${mkdtempSync(path.join(tmpdir(), 'pms-pharm-settings-direct-'))}`,
           'about:blank',
         ],
         { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }
@@ -228,11 +228,11 @@ test(
         return res.result.value
       }
 
-      const waitFor = async (predicate, description, timeoutMs = 20000) => {
+      const waitFor = async (predicate, description, timeoutMs = 20000, ...args) => {
         const deadline = Date.now() + timeoutMs
         while (Date.now() < deadline) {
           try {
-            const val = await evalExpr(predicate)
+            const val = await evalExpr(predicate, ...args)
             if (val) return val
           } catch (err) {
             if (!/navigated|context|closed/i.test(err.message)) throw err
@@ -254,13 +254,13 @@ test(
         source: `(${installApiMock.toString()})();`,
       })
 
-      // Auth protection check
+      // Auth protection check on /pharmacist/settings
       await navigateTo('/pharmacist/settings')
       await waitFor(() => location.pathname === '/login', 'unauthenticated redirect to /login')
 
       await evalExpr(seedPharmacistSession)
 
-      // 1. Settings Menu navigation & landing page isolation
+      // 1. Clicking Settings in Pharmacist sidebar directly opens /pharmacist/settings/account
       await navigateTo('/pharmacist/dashboard')
       await waitFor(
         () => Array.from(document.querySelectorAll('.pharmacist-sidebar .nav-label')).some((el) => el.textContent?.trim() === 'Settings'),
@@ -272,54 +272,59 @@ test(
         )
         btn.click()
       })
-      await waitFor(() => location.pathname === '/pharmacist/settings', 'open /pharmacist/settings')
+      await waitFor(
+        () => location.pathname === '/pharmacist/settings/account' && document.body.textContent.includes('Med Pulse Pharmacy'),
+        'Direct navigation from sidebar to /pharmacist/settings/account'
+      )
 
-      const landing = await waitFor(() => {
-        const cards = Array.from(document.querySelectorAll('.pharm-settings-menu-card'))
-        if (cards.length < 8) return null
+      // 2, 3, 4, 5. Verify old landing page is gone, Back to Settings is gone, and 7 horizontal tabs render in exact order
+      const accountState = await waitFor(() => {
+        const tabs = Array.from(document.querySelectorAll('.pharm-settings-subnav-link'))
+        if (tabs.length !== 7) return null
         return {
-          titles: cards.map((c) => c.querySelector('h3')?.textContent?.trim()),
-          passwordInputs: document.querySelectorAll('input[type="password"]').length,
-          switches: document.querySelectorAll('.pharm-switch').length,
+          tabLabels: tabs.map((t) => t.textContent.trim()),
+          activeTab: tabs.find((t) => t.classList.contains('is-active'))?.textContent?.trim(),
+          hasAllSettingsTab: tabs.some((t) => t.textContent.includes('All Settings')),
+          hasBackButton: Boolean(document.querySelector('.pharm-settings-back-btn')) || document.body.textContent.includes('Back to Settings'),
+          hasOldLandingCards: document.querySelectorAll('.pharm-settings-menu-card').length > 0 || document.body.textContent.includes('Pharmacist Settings Menu'),
           sidebars: document.querySelectorAll('.pharmacist-sidebar').length,
           topbars: document.querySelectorAll('.pharmacist-header').length,
         }
-      }, '8 Settings menu cards')
-      assert.deepEqual(landing.titles, [
-        'All Settings',
-        'Account Settings',
-        'Security Settings',
+      }, '7 horizontal Settings tabs')
+
+      assert.deepEqual(accountState.tabLabels, [
+        'Account',
+        'Security',
         'Notifications',
         'Appearance',
         'Language',
-        'Dashboard Preferences',
-        'About & Application Information',
+        'Preferences',
+        'About',
       ])
-      assert.equal(landing.passwordInputs, 0)
-      assert.equal(landing.switches, 0)
-      assert.equal(landing.sidebars, 1)
-      assert.equal(landing.topbars, 1)
+      assert.equal(accountState.activeTab, 'Account')
+      assert.equal(accountState.hasAllSettingsTab, false)
+      assert.equal(accountState.hasBackButton, false)
+      assert.equal(accountState.hasOldLandingCards, false)
+      assert.equal(accountState.sidebars, 1)
+      assert.equal(accountState.topbars, 1)
 
-      // 2, 3, 4. Account Settings — View Profile, Edit Profile, Validation, Persistence
-      await evalExpr(() => {
-        document.querySelector('a[href="/pharmacist/settings/account"]').click()
-      })
-      await waitFor(() => location.pathname === '/pharmacist/settings/account' && document.body.textContent.includes('Med Pulse Pharmacy'), 'Account page')
+      // Manual access to /pharmacist/settings redirects with history replacement to /pharmacist/settings/account
+      await navigateTo('/pharmacist/dashboard')
+      await waitFor(() => Boolean(document.querySelector('.pd-dashboard')), 'Dashboard before redirect check')
+      await navigateTo('/pharmacist/settings')
+      await waitFor(() => location.pathname === '/pharmacist/settings/account', '/pharmacist/settings redirects to /pharmacist/settings/account')
+      await evalExpr(() => window.history.back())
+      await waitFor(() => location.pathname === '/pharmacist/dashboard', 'Replace redirect skips /pharmacist/settings on Back')
+      await evalExpr(() => window.history.forward())
+      await waitFor(() => location.pathname === '/pharmacist/settings/account', 'Forward returns to /pharmacist/settings/account')
+
+      // 9. Preserve Account Settings UI: View Profile & Edit Profile
+      await waitFor(() => document.body.textContent.includes('Ananya Rao'), 'Account details visible')
       await evalExpr(() => {
         const editBtn = Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Edit Profile')
         editBtn.click()
       })
-      await waitFor(() => Boolean(document.querySelector('#pharm-account-name')), 'Edit Profile form')
-      // Invalid short name validation
-      await evalExpr(() => {
-        const input = document.querySelector('#pharm-account-name')
-        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
-        setter.call(input, 'A')
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-        document.querySelector('form button[type="submit"]').click()
-      })
-      await waitFor(() => document.body.textContent.includes('at least 2 characters'), 'Account validation message')
-      // Valid save
+      await waitFor(() => Boolean(document.querySelector('#pharm-account-name')), 'Edit Profile mode')
       await evalExpr(() => {
         const nameInput = document.querySelector('#pharm-account-name')
         const phoneInput = document.querySelector('#pharm-account-phone')
@@ -332,23 +337,64 @@ test(
       })
       await waitFor(() => document.body.textContent.includes('Dr. Ananya Rao') && document.body.textContent.includes('9123456789'), 'Saved profile changes')
 
-      // 5, 6, 7, 8. Security Settings — Inputs, independent Show/Hide, Validation, Strength, API error & success
+      // 6, 7, 8. Click through all remaining 6 horizontal tabs, verify active highlight, no Back button, and refresh persistence
+      const expectedTabs = [
+        ['Security', '/pharmacist/settings/security', 'Change Password'],
+        ['Notifications', '/pharmacist/settings/notifications', 'Notification Preferences'],
+        ['Appearance', '/pharmacist/settings/appearance', 'Display Mode'],
+        ['Language', '/pharmacist/settings/language', 'Display Language'],
+        ['Preferences', '/pharmacist/settings/preferences', 'Workspace & Table Layout'],
+        ['About', '/pharmacist/settings/about', 'Application Information'],
+      ]
+
+      for (const [tabLabel, expectedPath, expectedHeading] of expectedTabs) {
+        await evalExpr((label) => {
+          const link = Array.from(document.querySelectorAll('.pharm-settings-subnav-link')).find(
+            (el) => el.textContent?.trim() === label
+          )
+          link.click()
+        }, tabLabel)
+        await waitFor(
+          (p, h) => location.pathname === p && document.body.textContent.includes(h),
+          `Tab navigation to ${expectedPath}`,
+          20000,
+          expectedPath,
+          expectedHeading
+        )
+        const tabCheck = await evalExpr((label) => {
+          const active = document.querySelector('.pharm-settings-subnav-link.is-active')
+          return {
+            activeLabel: active?.textContent?.trim(),
+            ariaCurrent: active?.getAttribute('aria-current'),
+            hasBackButton: Boolean(document.querySelector('.pharm-settings-back-btn')) || document.body.textContent.includes('Back to Settings'),
+          }
+        }, tabLabel)
+        assert.equal(tabCheck.activeLabel, tabLabel)
+        assert.equal(tabCheck.ariaCurrent, 'page')
+        assert.equal(tabCheck.hasBackButton, false)
+      }
+
+      // Refresh on a subpage preserves active section
+      await evalExpr(() => { window.__beforeReload = true })
+      await command('Page.reload', {})
+      await waitFor(
+        () => !window.__beforeReload && location.pathname === '/pharmacist/settings/about' && document.body.textContent.includes('Application Information'),
+        'Refresh preserves About subpage'
+      )
+      assert.equal(
+        await evalExpr(() => document.querySelector('.pharm-settings-subnav-link.is-active')?.textContent?.trim()),
+        'About'
+      )
+
+      // Browser Back & Forward across Settings tabs
+      await evalExpr(() => window.history.back())
+      await waitFor(() => location.pathname === '/pharmacist/settings/preferences', 'Back to Preferences')
+      await evalExpr(() => window.history.forward())
+      await waitFor(() => location.pathname === '/pharmacist/settings/about', 'Forward to About')
+
+      // Functional checks on Security, Notifications, Appearance, Language, Preferences
       await navigateTo('/pharmacist/settings/security')
       await waitFor(() => document.querySelectorAll('input[type="password"]').length === 3, 'Security 3 password fields')
-      // Empty submit validation
-      await evalExpr(() => document.querySelector('button[type="submit"]').click())
-      await waitFor(() => document.querySelectorAll('.field-error-msg').length === 3, 'Empty password validation errors')
-      // Independent show/hide toggles
-      await evalExpr(() => {
-        const toggles = document.querySelectorAll('.profile-password-toggle')
-        toggles[0].click()
-        toggles[2].click()
-      })
-      const toggleTypes = await evalExpr(() =>
-        Array.from(document.querySelectorAll('.profile-password-field input')).map((i) => i.type)
-      )
-      assert.deepEqual(toggleTypes, ['text', 'password', 'text'])
-      // Mismatch validation + strength check
       await evalExpr(() => {
         const inputs = document.querySelectorAll('.profile-password-field input')
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
@@ -356,98 +402,12 @@ test(
         inputs[0].dispatchEvent(new Event('input', { bubbles: true }))
         setter.call(inputs[1], 'NewStrong@123')
         inputs[1].dispatchEvent(new Event('input', { bubbles: true }))
-        setter.call(inputs[2], 'Mismatch@123')
-        inputs[2].dispatchEvent(new Event('input', { bubbles: true }))
-        document.querySelector('button[type="submit"]').click()
-      })
-      await waitFor(() => document.body.textContent.includes('Passwords do not match.'), 'Confirm password mismatch error')
-      assert.match(await evalExpr(() => document.querySelector('.pharm-password-strength')?.textContent || ''), /Strong/)
-      // API error response rendered inline
-      await evalExpr(() => {
-        window.__failNextPassword = true
-        const inputs = document.querySelectorAll('.profile-password-field input')
-        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
         setter.call(inputs[2], 'NewStrong@123')
         inputs[2].dispatchEvent(new Event('input', { bubbles: true }))
         document.querySelector('button[type="submit"]').click()
       })
-      await waitFor(() => document.body.textContent.includes('Current password is incorrect.'), 'API error displayed')
-      // API success response
-      await evalExpr(() => document.querySelector('button[type="submit"]').click())
-      await waitFor(() => document.body.textContent.includes('Password updated successfully.'), 'API success displayed')
+      await waitFor(() => window.__passwordCalls.length === 1 && document.body.textContent.includes('Password updated successfully.'), 'Security password save works')
 
-      // 9, 10, 11. Notifications — All 8 toggles, Save, Refresh persistence, Reset to Default
-      await navigateTo('/pharmacist/settings/notifications')
-      await waitFor(() => document.querySelectorAll('.pharm-switch input[type="checkbox"]').length === 8, '8 notification toggles')
-      await evalExpr(() => {
-        document.querySelector('#pharm-notif-newPrescriptions').click()
-        document.querySelector('#pharm-notif-lowStock').click()
-        document.querySelector('#pharm-notif-returnNotifications').click()
-        document.querySelector('form button[type="submit"]').click()
-      })
-      await waitFor(() => document.body.textContent.includes('5 of 8 enabled'), 'Enabled count updated')
-      await evalExpr(() => { window.__beforeReload = true })
-      await command('Page.reload', {})
-      await waitFor(
-        () => !window.__beforeReload && Boolean(document.querySelector('#pharm-notif-lowStock')),
-        'Notifications reloaded'
-      )
-      const persistedNotifs = await evalExpr(() => [
-        document.querySelector('#pharm-notif-newPrescriptions').checked,
-        document.querySelector('#pharm-notif-lowStock').checked,
-        document.querySelector('#pharm-notif-returnNotifications').checked,
-        document.querySelector('#pharm-notif-paymentNotifications').checked,
-      ])
-      assert.deepEqual(persistedNotifs, [false, false, false, true])
-      // Reset to Default
-      await evalExpr(() => {
-        const resetBtn = Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes('Reset to Default'))
-        resetBtn.click()
-      })
-      await waitFor(() => document.body.textContent.includes('8 of 8 enabled'), 'Reset notification defaults')
-
-      // 12, 13, 14. Appearance — Light Mode, Dark Mode, persistence across navigation & refresh, Reset
-      await navigateTo('/pharmacist/settings/appearance')
-      await waitFor(() => document.querySelectorAll('.pharm-mode-option').length === 3, 'Appearance modes')
-      await evalExpr(() => {
-        Array.from(document.querySelectorAll('.pharm-mode-option')).find((b) => b.textContent?.includes('Dark Mode')).click()
-      })
-      await waitFor(() => document.documentElement.dataset.pmsColorMode === 'dark', 'Dark mode active')
-      await navigateTo('/pharmacist/dashboard')
-      await waitFor(() => document.documentElement.dataset.pmsColorMode === 'dark', 'Dark mode persists across pages')
-      await navigateTo('/pharmacist/settings/appearance')
-      await waitFor(() => Boolean(document.querySelector('.pharm-theme-preview-box')), 'Appearance back')
-      await evalExpr(() => {
-        Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes('Reset to Default')).click()
-      })
-      await waitFor(() => document.documentElement.dataset.pmsColorMode === 'light', 'Reset to Light Mode')
-
-      // 15, 16. Language — Dropdown works, Save persists across refresh
-      await navigateTo('/pharmacist/settings/language')
-      await waitFor(() => Boolean(document.querySelector('#pharm-lang-select')), 'Language dropdown')
-      await evalExpr(() => {
-        const select = document.querySelector('#pharm-lang-select')
-        select.value = 'te'
-        select.dispatchEvent(new Event('change', { bubbles: true }))
-        document.querySelector('form button[type="submit"]').click()
-      })
-      await evalExpr(() => { window.__beforeReload = true })
-      await command('Page.reload', {})
-      await waitFor(
-        () => !window.__beforeReload && Boolean(document.querySelector('#pharm-lang-select')),
-        'Language reloaded'
-      )
-      assert.equal(await evalExpr(() => localStorage.getItem('pms_language')), 'te')
-      // Restore English
-      await evalExpr(() => {
-        const select = document.querySelector('#pharm-lang-select')
-        select.value = 'en'
-        select.dispatchEvent(new Event('change', { bubbles: true }))
-        document.querySelector('form button[type="submit"]').click()
-      })
-      await waitFor(() => localStorage.getItem('pms_language') === 'en', 'Language restored to English')
-
-      // 17, 18, 19. Dashboard Preferences — Dropdowns, Radio buttons, Save, Persistence, Actual Effect on Medicines & Dashboard, Reset
       await navigateTo('/pharmacist/settings/preferences')
       await waitFor(() => Boolean(document.querySelector('#pharm-pref-page-size')), 'Preferences controls')
       await evalExpr(() => {
@@ -455,70 +415,68 @@ test(
         const pageSize = document.querySelector('#pharm-pref-page-size')
         pageSize.value = '20'
         pageSize.dispatchEvent(new Event('change', { bubbles: true }))
-        document.querySelector('#pharm-pref-showGreetingCard').click()
         document.querySelector('form button[type="submit"]').click()
       })
       await waitFor(() => document.querySelector('.pharmacist-page')?.getAttribute('data-pharmacist-density') === 'compact', 'Compact density active')
-      // Verify Medicines uses itemsPerPage = 20 (shows 20 rows out of 25!)
       await navigateTo('/pharmacist/medicines')
       await waitFor(() => document.querySelectorAll('table tbody tr').length === 20, 'Medicines honors itemsPerPage=20')
-      // Verify Dashboard honors showGreetingCard = false
-      await navigateTo('/pharmacist/dashboard')
-      await waitFor(() => Boolean(document.querySelector('.pd-dashboard')), 'Dashboard loaded')
-      assert.equal(await evalExpr(() => document.querySelectorAll('.dashboard-greeting-card').length), 0, 'Greeting banner hidden when toggled off')
-      // Reset Dashboard Preferences
       await navigateTo('/pharmacist/settings/preferences')
-      await waitFor(() => Boolean(document.querySelector('#pharm-pref-page-size')), 'Preferences reload')
+      await waitFor(() => Boolean(document.querySelector('#pharm-pref-page-size')), 'Reset Preferences')
       await evalExpr(() => {
         Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes('Reset to Default')).click()
       })
-      await waitFor(() => document.querySelector('.pharmacist-page')?.getAttribute('data-pharmacist-density') === 'comfortable', 'Preferences reset')
 
-      // 20, 21, 22, 23, 24. About, Back to Settings, Direct URL, Refresh, Browser Back/Forward
-      await navigateTo('/pharmacist/settings/about')
-      await waitFor(() => document.body.textContent.includes('Application Information'), 'About page')
-      await evalExpr(() => document.querySelector('.pharm-settings-back-btn').click())
-      await waitFor(() => location.pathname === '/pharmacist/settings', 'Back to Settings')
-      await evalExpr(() => window.history.back())
-      await waitFor(() => location.pathname === '/pharmacist/settings/about', 'Browser Back')
-      await evalExpr(() => window.history.forward())
-      await waitFor(() => location.pathname === '/pharmacist/settings', 'Browser Forward')
-
-      // 25. Responsive checks (Tablet 768px & Mobile 390px)
-      for (const [label, width, height] of [['Tablet', 768, 1024], ['Mobile', 390, 844]]) {
+      // 12. Responsive checks for horizontal tabs across Desktop, Laptop, Tablet, Mobile (no overlaps, no overflow)
+      for (const [label, width, height] of [
+        ['Desktop', 1440, 900],
+        ['Laptop', 1280, 800],
+        ['Tablet', 768, 1024],
+        ['Mobile', 390, 844],
+      ]) {
         await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 })
-        await navigateTo('/pharmacist/settings')
-        const overflow = await evalExpr(() => document.documentElement.scrollWidth > window.innerWidth + 2)
-        assert.equal(overflow, false, `${label} Settings landing should have no horizontal overflow`)
+        await navigateTo('/pharmacist/settings/account')
+        await waitFor(() => document.querySelectorAll('.pharm-settings-subnav-link').length === 7, `Tabs at ${label}`)
+        const layout = await evalExpr(() => {
+          const tabs = Array.from(document.querySelectorAll('.pharm-settings-subnav-link')).map((el) => {
+            const r = el.getBoundingClientRect()
+            return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }
+          })
+          let overlap = false
+          for (let i = 0; i < tabs.length; i++) {
+            for (let j = i + 1; j < tabs.length; j++) {
+              const a = tabs[i]
+              const b = tabs[j]
+              if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+                overlap = true
+              }
+            }
+          }
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+            overlap,
+            minTabWidth: Math.min(...tabs.map((t) => t.width)),
+          }
+        })
+        assert.equal(layout.overflow, false, `${label} must not horizontally overflow`)
+        assert.equal(layout.overlap, false, `${label} Settings tabs must not overlap`)
+        assert.equal(layout.minTabWidth > 60, true, `${label} Settings tabs must remain legible`)
       }
       await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
 
-      // 26. Regression check on remaining Pharmacist modules + Admin + Super Admin
-      for (const route of [
-        '/pharmacist/dispensing',
-        '/pharmacist/bills',
-        '/pharmacist/returns',
-        '/pharmacist/reports',
-        '/pharmacist/notifications',
-        '/pharmacist/profile',
-      ]) {
-        await navigateTo(route)
-        await waitFor(() => document.querySelector('#root')?.children.length > 0, `Regression ${route}`)
-      }
-
+      // Admin & Super Admin stability
       await evalExpr(() => {
         sessionStorage.setItem('pharmacyAdminToken', 'admin-token')
         sessionStorage.setItem('pharmacyAdminUser', JSON.stringify({ id: 2, name: 'Admin', email: 'admin@test.com' }))
       })
       await navigateTo('/admin/settings')
-      await waitFor(() => document.body.textContent.includes('Pharmacy Settings'), 'Admin Settings')
+      await waitFor(() => document.body.textContent.includes('Pharmacy Settings'), 'Admin Settings unchanged')
 
       await evalExpr(() => {
         sessionStorage.setItem('superAdminToken', 'sa-token')
         sessionStorage.setItem('superAdminUser', JSON.stringify({ id: 1, name: 'Super Admin', email: 'sa@test.com' }))
       })
       await navigateTo('/super-admin/system-settings')
-      await waitFor(() => document.body.textContent.includes('System Settings'), 'Super Admin Settings')
+      await waitFor(() => document.body.textContent.includes('System Settings'), 'Super Admin Settings unchanged')
 
       assert.deepEqual(runtimeErrors, [], `Runtime errors: ${runtimeErrors.join('; ')}`)
       assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`)

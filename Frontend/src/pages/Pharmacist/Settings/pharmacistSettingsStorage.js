@@ -2,15 +2,6 @@ import { getPharmacistAssignedBranch, getTenantScope } from '../../../config/api
 
 export const SETTINGS_MENU_ITEMS = [
   {
-    id: 'all',
-    title: 'All Settings',
-    shortLabel: 'All Settings',
-    description: 'Browse all Pharmacist Console configuration categories and quick navigation links.',
-    path: '/pharmacist/settings',
-    iconName: 'grid',
-    accent: 'teal',
-  },
-  {
     id: 'account',
     title: 'Account Settings',
     shortLabel: 'Account',

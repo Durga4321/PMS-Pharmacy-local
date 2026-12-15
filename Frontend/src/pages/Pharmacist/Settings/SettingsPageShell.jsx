@@ -17,15 +17,6 @@ export function SettingsMenuIcon({ name, size = 20 }) {
   }
 
   switch (name) {
-    case 'grid':
-      return (
-        <svg {...props}>
-          <rect x="3" y="3" width="7" height="7" rx="1.5" />
-          <rect x="14" y="3" width="7" height="7" rx="1.5" />
-          <rect x="3" y="14" width="7" height="7" rx="1.5" />
-          <rect x="14" y="14" width="7" height="7" rx="1.5" />
-        </svg>
-      )
     case 'user':
       return (
         <svg {...props}>
@@ -83,19 +74,6 @@ export function SettingsMenuIcon({ name, size = 20 }) {
           <circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none" />
         </svg>
       )
-    case 'arrowLeft':
-      return (
-        <svg {...props}>
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg>
-      )
-    case 'chevronRight':
-      return (
-        <svg {...props}>
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      )
     default:
       return (
         <svg {...props}>
@@ -106,66 +84,60 @@ export function SettingsMenuIcon({ name, size = 20 }) {
 }
 
 export default function SettingsPageShell({
-  activeId = 'all',
+  activeId = 'account',
   title,
   description,
   breadcrumb,
-  isLanding = false,
+  hideSectionIntro = false,
+  hideLayoutHeading = false,
   headerRight = null,
+  customHeader = null,
   children,
 }) {
-  const headerAction = !isLanding ? (
-    <div className="pharm-settings-header-actions">
-      {headerRight}
-      <Link to="/pharmacist/settings" className="pharm-settings-back-btn">
-        <SettingsMenuIcon name="arrowLeft" size={16} />
-        <span>Back to Settings</span>
-      </Link>
-    </div>
-  ) : headerRight
+  const headerAction = headerRight ? (
+    <div className="pharm-settings-header-actions">{headerRight}</div>
+  ) : null
 
   return (
     <PharmacistLayout
       activeLabel="Settings"
-      title={title}
-      subtitle={breadcrumb || `Pharmacist / Settings${isLanding ? '' : ` / ${title}`}`}
-      headerAction={headerAction}
+      title={hideLayoutHeading ? '' : title}
+      subtitle={hideLayoutHeading ? '' : (breadcrumb || `Pharmacist / Settings / ${title}`)}
+      headerAction={hideLayoutHeading ? null : headerAction}
     >
       <div className="pharm-settings-shell">
-        {!isLanding ? (
-          <>
-            <nav className="pharm-settings-subnav" aria-label="Settings navigation">
-              {SETTINGS_MENU_ITEMS.map((item) => {
-                const isActive = item.id === activeId
-                return (
-                  <Link
-                    key={item.id}
-                    to={item.path}
-                    className={`pharm-settings-subnav-link${isActive ? ' is-active' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    <SettingsMenuIcon name={item.iconName} size={15} />
-                    <span>{item.shortLabel}</span>
-                  </Link>
-                )
-              })}
-            </nav>
+        {customHeader ? customHeader(headerAction) : null}
 
-            {description ? (
-              <div className="pharm-settings-section-intro">
-                <div className="pharm-settings-section-intro-icon">
-                  <SettingsMenuIcon
-                    name={SETTINGS_MENU_ITEMS.find((i) => i.id === activeId)?.iconName || 'grid'}
-                    size={20}
-                  />
-                </div>
-                <div>
-                  <h2>{title}</h2>
-                  <p>{description}</p>
-                </div>
-              </div>
-            ) : null}
-          </>
+        <nav className="pharm-settings-subnav" aria-label="Settings navigation">
+          {SETTINGS_MENU_ITEMS.map((item) => {
+            const isActive = item.id === activeId
+            return (
+              <Link
+                key={item.id}
+                to={item.path}
+                className={`pharm-settings-subnav-link${isActive ? ' is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <SettingsMenuIcon name={item.iconName} size={15} />
+                <span>{item.shortLabel}</span>
+              </Link>
+            )
+          })}
+        </nav>
+
+        {description && !hideSectionIntro ? (
+          <div className="pharm-settings-section-intro">
+            <div className="pharm-settings-section-intro-icon">
+              <SettingsMenuIcon
+                name={SETTINGS_MENU_ITEMS.find((i) => i.id === activeId)?.iconName || 'user'}
+                size={20}
+              />
+            </div>
+            <div>
+              <h2>{title}</h2>
+              <p>{description}</p>
+            </div>
+          </div>
         ) : null}
 
         <div className="pharm-settings-body">{children}</div>

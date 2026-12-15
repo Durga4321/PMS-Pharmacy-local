@@ -14,6 +14,7 @@ import {
   changeSignedInPharmacistPassword,
   changeSuperAdminPassword,
 } from '../config/api'
+import './ChangePasswordForm.css'
 
 function getPasswordStrength(password) {
   if (!password) return { score: 0, label: 'Not entered', tone: 'empty' }
@@ -33,6 +34,7 @@ function getPasswordStrength(password) {
 
 export default function ChangePasswordForm({
   roleType = 'super-admin',
+  variant = 'profile',
   submitLabel = 'Update Password',
   submittingLabel = 'Updating Password...',
   showHeader = true,
@@ -60,6 +62,8 @@ export default function ChangePasswordForm({
   const hasNumber = /[0-9]/.test(form.newPassword)
   const hasSpecial = /[^A-Za-z0-9]/.test(form.newPassword)
   const strength = getPasswordStrength(form.newPassword)
+  const passwordsMatch = Boolean(form.newPassword && form.confirmPassword && form.newPassword === form.confirmPassword)
+  const formClassName = variant === 'settings' ? 'pharm-security-form' : 'profile-form-hospital'
 
   function validateField(fieldName, value, compareValue = '') {
     if (!value) return 'Please fill the box.'
@@ -133,7 +137,7 @@ export default function ChangePasswordForm({
   }
 
   return (
-    <form onSubmit={updatePassword} noValidate className="profile-form-hospital">
+    <form onSubmit={updatePassword} noValidate className={formClassName}>
       {showHeader ? (
         <div className="profile-panel-header">
           <div className="profile-panel-title-wrap">
@@ -157,6 +161,7 @@ export default function ChangePasswordForm({
             value={form.currentPassword}
             minLength={8}
             required
+            aria-invalid={Boolean(submitted && errors.currentPassword)}
             placeholder="Enter current password..."
             autoComplete="current-password"
             onChange={(event) => {
@@ -171,11 +176,12 @@ export default function ChangePasswordForm({
             type="button"
             className="profile-password-toggle profile-lens-toggle"
             onClick={() => setShowCurrentPassword((prev) => !prev)}
+            aria-pressed={showCurrentPassword}
             aria-label={showCurrentPassword ? 'Hide current password' : 'Show current password'}
             title={showCurrentPassword ? 'Hide password' : 'Show password'}
           >
             <span className="profile-lens-rim">
-              {showCurrentPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
+              {showCurrentPassword ? <LuEye size={16} /> : <LuEyeOff size={16} />}
             </span>
           </button>
         </div>
@@ -190,6 +196,7 @@ export default function ChangePasswordForm({
             value={form.newPassword}
             minLength={8}
             required
+            aria-invalid={Boolean(submitted && errors.newPassword)}
             placeholder="Enter strong new password..."
             autoComplete="new-password"
             onChange={(event) => {
@@ -208,11 +215,12 @@ export default function ChangePasswordForm({
             type="button"
             className="profile-password-toggle profile-lens-toggle"
             onClick={() => setShowNewPassword((prev) => !prev)}
+            aria-pressed={showNewPassword}
             aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
             title={showNewPassword ? 'Hide password' : 'Show password'}
           >
             <span className="profile-lens-rim">
-              {showNewPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
+              {showNewPassword ? <LuEye size={16} /> : <LuEyeOff size={16} />}
             </span>
           </button>
         </div>
@@ -222,7 +230,7 @@ export default function ChangePasswordForm({
           <div className="pharm-password-strength" aria-live="polite">
             <div className="pharm-password-strength-head">
               <span>Password Strength</span>
-              <strong className={`is-${strength.tone}`}>{strength.label}</strong>
+              <strong className={`pharm-password-strength-badge is-${strength.tone}`}>{strength.label}</strong>
             </div>
             <div className="pharm-password-strength-track" role="progressbar" aria-valuemin={0} aria-valuemax={5} aria-valuenow={strength.score}>
               <span className={`pharm-password-strength-fill is-${strength.tone}`} style={{ width: `${(strength.score / 5) * 100}%` }} />
@@ -272,6 +280,7 @@ export default function ChangePasswordForm({
             value={form.confirmPassword}
             minLength={8}
             required
+            aria-invalid={Boolean(submitted && errors.confirmPassword)}
             placeholder="Confirm new password..."
             autoComplete="new-password"
             onChange={(event) => {
@@ -286,15 +295,20 @@ export default function ChangePasswordForm({
             type="button"
             className="profile-password-toggle profile-lens-toggle"
             onClick={() => setShowConfirmPassword((prev) => !prev)}
+            aria-pressed={showConfirmPassword}
             aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
             title={showConfirmPassword ? 'Hide password' : 'Show password'}
           >
             <span className="profile-lens-rim">
-              {showConfirmPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
+              {showConfirmPassword ? <LuEye size={16} /> : <LuEyeOff size={16} />}
             </span>
           </button>
         </div>
-        {submitted && errors.confirmPassword ? <span className="field-error-msg">{errors.confirmPassword}</span> : null}
+        {submitted && errors.confirmPassword ? (
+          <span className="field-error-msg">{errors.confirmPassword}</span>
+        ) : passwordsMatch ? (
+          <span className="field-match-msg"><LuCheckCircle size={13} /> Passwords match</span>
+        ) : null}
       </label>
 
       {apiFeedback.text ? (

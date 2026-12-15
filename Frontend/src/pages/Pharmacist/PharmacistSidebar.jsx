@@ -87,7 +87,7 @@ function PharmacistSidebar({ activeLabel, onNavigate }) {
           const isActive =
             activeLabel === label ||
             location.pathname === path ||
-            (path === '/pharmacist/settings' && location.pathname.startsWith('/pharmacist/settings'))
+            (path.startsWith('/pharmacist/settings') && location.pathname.startsWith('/pharmacist/settings'))
           const isNotification = label === 'Notifications'
           return (
             <button
