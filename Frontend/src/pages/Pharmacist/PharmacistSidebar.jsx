@@ -65,7 +65,7 @@ function PharmacistSidebar({ activeLabel, onNavigate }) {
 
   const visibleNavigation = useMemo(
     () => pharmacistNavigation.filter((item) =>
-      item.label === 'Dashboard' || item.label === 'Notifications' || hasPharmacistPermission(permissions, item.label, 'view')
+      item.label === 'Dashboard' || item.label === 'Notifications' || item.label === 'Settings' || hasPharmacistPermission(permissions, item.label, 'view')
     ),
     [permissions]
   )
@@ -84,7 +84,10 @@ function PharmacistSidebar({ activeLabel, onNavigate }) {
       {/* Main Navigation */}
       <nav className="branch-admin-nav">
         {visibleNavigation.map(({ label, path, icon, color }) => {
-          const isActive = activeLabel === label || location.pathname === path
+          const isActive =
+            activeLabel === label ||
+            location.pathname === path ||
+            (path === '/pharmacist/settings' && location.pathname.startsWith('/pharmacist/settings'))
           const isNotification = label === 'Notifications'
           return (
             <button

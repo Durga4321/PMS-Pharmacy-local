@@ -3067,3 +3067,40 @@
   gap: 16px;
 }
 .profile-super-admin-shell :is(.profile-hero, .profile-layout, .profile-panel) { border-radius: 13px; }
+
+/* Password Strength Meter */
+.pharm-password-strength {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pharm-password-strength-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pms-muted, #64748b);
+}
+.pharm-password-strength-head strong.is-weak { color: #dc2626; }
+.pharm-password-strength-head strong.is-fair { color: #d97706; }
+.pharm-password-strength-head strong.is-good { color: #0284c7; }
+.pharm-password-strength-head strong.is-strong { color: #059669; }
+.pharm-password-strength-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pms-page-bg, #e2e8f0);
+  border: 1px solid var(--pms-border, #e2e8f0);
+  overflow: hidden;
+}
+.pharm-password-strength-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.pharm-password-strength-fill.is-weak { background: #ef4444; }
+.pharm-password-strength-fill.is-fair { background: #f59e0b; }
+.pharm-password-strength-fill.is-good { background: #0284c7; }
+.pharm-password-strength-fill.is-strong { background: #10b981; }

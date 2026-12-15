@@ -21,6 +21,7 @@ import {
   returnPayload,
   returnedRecord,
 } from './returnsModel'
+import { getPharmacistDashboardPreferences } from './Settings/pharmacistSettingsStorage'
 import './Returns.css'
 
 function isAbortError(err) {
@@ -93,6 +94,20 @@ export default function Returns() {
   const [search, setSearch] = useState('')
   const [clientPage, setClientPage] = useState(0)
   const [linePage, setLinePage] = useState(0)
+  const [historyPageSize, setHistoryPageSize] = useState(() => getPharmacistDashboardPreferences().itemsPerPage)
+
+  useEffect(() => {
+    function syncPrefs() {
+      setHistoryPageSize(getPharmacistDashboardPreferences().itemsPerPage)
+      setClientPage(0)
+    }
+    window.addEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+    window.addEventListener('storage', syncPrefs)
+    return () => {
+      window.removeEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+      window.removeEventListener('storage', syncPrefs)
+    }
+  }, [])
 
   const medicines = medicineOptions(inventory)
   const visibleLinePage = Math.min(linePage, Math.max(0, Math.ceil(lines.length / 3) - 1))
@@ -101,7 +116,7 @@ export default function Returns() {
       String(value ?? '').toLowerCase().includes(search.toLowerCase())
     )
   )
-  const visibleHistoryPage = Math.min(clientPage, Math.max(0, Math.ceil(filteredHistory.length / 5) - 1))
+  const visibleHistoryPage = Math.min(clientPage, Math.max(0, Math.ceil(filteredHistory.length / historyPageSize) - 1))
   const completed = lines.every((row) => row.completed)
 
   function changeLines(next) {
@@ -1135,7 +1150,7 @@ export default function Returns() {
                 </thead>
                 <tbody>
                   {filteredHistory
-                    .slice(visibleHistoryPage * 5, visibleHistoryPage * 5 + 5)
+                    .slice(visibleHistoryPage * historyPageSize, visibleHistoryPage * historyPageSize + historyPageSize)
                     .map((row, index) => {
                       const status = String(row.status ?? row.state ?? 'Pending')
                       const pending = /pending|requested/i.test(status)
@@ -1186,11 +1201,11 @@ export default function Returns() {
                 Previous
               </button>
               <span>
-                Page {visibleHistoryPage + 1} / {Math.max(1, Math.ceil(filteredHistory.length / 5))}
+                Page {visibleHistoryPage + 1} / {Math.max(1, Math.ceil(filteredHistory.length / historyPageSize))}
               </span>
               <button
                 type="button"
-                disabled={(visibleHistoryPage + 1) * 5 >= filteredHistory.length}
+                disabled={(visibleHistoryPage + 1) * historyPageSize >= filteredHistory.length}
                 onClick={() => setClientPage(visibleHistoryPage + 1)}
               >
                 Next
