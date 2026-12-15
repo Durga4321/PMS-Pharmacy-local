@@ -231,3 +231,90 @@
   .pms-theme-panel .pms-theme-option > span { width: 22px; height: 22px; }
   .pms-theme-panel-head { margin-bottom: 8px; }
 }
+
+/* Dark Color Mode overrides when selected via Appearance Settings */
+[data-pms-color-mode="dark"] body {
+  background: var(--pms-page-gradient) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] .super-admin-sidebar,
+[data-pms-color-mode="dark"] .branch-admin-sidebar,
+[data-pms-color-mode="dark"] .pharmacist-sidebar,
+[data-pms-color-mode="dark"] .profile-sidebar,
+[data-pms-color-mode="dark"] .admins-sidebar {
+  background: linear-gradient(180deg, var(--pms-sidebar) 0%, var(--pms-page-bg) 100%) !important;
+  border-color: var(--pms-border) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] .super-admin-sidebar .super-admin-brand-copy,
+[data-pms-color-mode="dark"] .super-admin-sidebar .super-admin-brand-copy strong,
+[data-pms-color-mode="dark"] .branch-admin-sidebar .branch-admin-brand-copy,
+[data-pms-color-mode="dark"] .branch-admin-sidebar .branch-admin-brand-copy strong,
+[data-pms-color-mode="dark"] .pharmacist-sidebar .branch-admin-brand-copy strong,
+[data-pms-color-mode="dark"] .super-admin-sidebar .super-admin-nav-link,
+[data-pms-color-mode="dark"] .branch-admin-sidebar .branch-admin-nav-link,
+[data-pms-color-mode="dark"] .pharmacist-sidebar .branch-admin-nav-link,
+[data-pms-color-mode="dark"] .super-admin-sidebar .super-admin-nav-link .nav-label,
+[data-pms-color-mode="dark"] .branch-admin-sidebar .branch-admin-nav-link .nav-label,
+[data-pms-color-mode="dark"] .pharmacist-sidebar .branch-admin-nav-link .nav-label {
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] .branch-admin-brand-copy small {
+  color: var(--pms-muted) !important;
+}
+[data-pms-color-mode="dark"] .pharmacist-sidebar .branch-admin-nav-link:hover,
+[data-pms-color-mode="dark"] .branch-admin-sidebar .branch-admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+[data-pms-color-mode="dark"] .pharmacist-header,
+[data-pms-color-mode="dark"] .branch-admin-header {
+  background: var(--pms-sidebar) !important;
+  border-bottom: 1px solid var(--pms-border) !important;
+}
+[data-pms-color-mode="dark"] :is(.reference-heading-card, .admin-heading-card, .pharmacist-action-card, .pharmacist-metric-card, .pd-panel, .pd-metric, .pd-quick, .pharm-settings-card, .pharm-settings-menu-card, .pharm-settings-subnav) {
+  background: var(--pms-surface) !important;
+  border-color: var(--pms-border) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] :is(.reference-heading-card, .admin-heading-card) h1,
+[data-pms-color-mode="dark"] :is(.pharm-settings-card, .pharm-settings-menu-card) h2,
+[data-pms-color-mode="dark"] :is(.pharm-settings-card, .pharm-settings-menu-card) h3 {
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] :is(.reference-heading-card, .admin-heading-card) p,
+[data-pms-color-mode="dark"] :is(.pharm-settings-card, .pharm-settings-menu-card) p {
+  color: var(--pms-muted) !important;
+}
+[data-pms-color-mode="dark"] :is(
+  .med-section-card, .med-summary-card, .pr-card, .pm-card, .rx-card,
+  .dispense-table-panel, .reports-panel, .notifications-panel, .branch-panel,
+  .pharm-info-tile, .pharm-mode-option, .pharm-option-card, .pharm-palette-chip,
+  .pharm-settings-back-btn, .pharm-settings-btn-secondary
+) {
+  background: var(--pms-surface) !important;
+  border-color: var(--pms-border) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] :is(.pharmacist-page, .branch-admin-page, .super-admin-shell, .profile-page) :is(input, select, textarea) {
+  background: var(--pms-page-bg) !important;
+  border-color: var(--pms-border) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] :is(.pharmacist-page, .branch-admin-page) :is(.pd-tabs button, .pr-tabs button, .pm-tabs button) {
+  background: var(--pms-page-bg) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] .pharmacist-page .pd-dashboard :is(button, input, .pd-quick a):not(.pd-primary):not([aria-pressed="true"]):not(.pd-dispense-action-btn) {
+  background: var(--pms-surface) !important;
+  border-color: var(--pms-border) !important;
+  color: var(--pms-text) !important;
+}
+[data-pms-color-mode="dark"] .pharmacist-page :is(.pd-heading small, .pd-metric small, .pd-alert-row small, .pd-activity time, .pharm-settings-note) {
+  color: var(--pms-muted) !important;
+}
+[data-pms-color-mode="dark"] .pharmacist-page .pd-notif-message,
+[data-pms-color-mode="dark"] .pharmacist-page .pd-panel h2,
+[data-pms-color-mode="dark"] .pharmacist-page .pd-metric strong,
+[data-pms-color-mode="dark"] .pharmacist-page .pd-alert-row strong {
+  color: var(--pms-text) !important;
+}

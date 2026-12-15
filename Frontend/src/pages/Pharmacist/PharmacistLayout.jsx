@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import UserProfileMenu from '../../components/UserProfileMenu'
 import ThemeToggle from '../../components/ThemeToggle'
 import NotificationBell from '../../components/NotificationBell'
 import TopbarNavSearch from '../../components/TopbarNavSearch'
 import PharmacistSidebar from './PharmacistSidebar'
 import { pharmacistNavigation } from './pharmacistNavigation'
+import { getPharmacistDashboardPreferences } from './Settings/pharmacistSettingsStorage'
 import '../Admin/AdminSidebar.css'
 import '../Admin/AdminTopbar.css'
 import '../Admin/admin.css'
@@ -17,6 +18,19 @@ function Icon({ children }) {
 
 function PharmacistLayout({ activeLabel, title, subtitle, headerAction, children }) {
   const [open, setOpen] = useState(false)
+  const [tableDensity, setTableDensity] = useState(() => getPharmacistDashboardPreferences().tableDensity)
+
+  useEffect(() => {
+    function syncPreferences() {
+      setTableDensity(getPharmacistDashboardPreferences().tableDensity)
+    }
+    window.addEventListener('pms:pharmacist-preferences-updated', syncPreferences)
+    window.addEventListener('storage', syncPreferences)
+    return () => {
+      window.removeEventListener('pms:pharmacist-preferences-updated', syncPreferences)
+      window.removeEventListener('storage', syncPreferences)
+    }
+  }, [])
 
   function handleMenuToggle() {
     if (window.innerWidth <= 1024) {
@@ -28,7 +42,10 @@ function PharmacistLayout({ activeLabel, title, subtitle, headerAction, children
   }
 
   return (
-    <div className={`branch-admin-page pharmacist-page${open ? ' branch-admin-sidebar-open' : ''}`}>
+    <div
+      className={`branch-admin-page pharmacist-page${open ? ' branch-admin-sidebar-open' : ''}`}
+      data-pharmacist-density={tableDensity}
+    >
       <PharmacistSidebar activeLabel={activeLabel} onNavigate={() => setOpen(false)} />
 
       <main className="branch-admin-main pharmacist-main">

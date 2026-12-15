@@ -3,7 +3,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import ToastProvider from './components/ToastProvider'
 import FormValidationGuard from './components/FormValidationGuard'
 import ErrorBoundary from './components/ErrorBoundary'
-import { hasPermission, readAdminPermissions } from './config/permissions'
+import './components/themeManager'
+import { isJwtTokenExpired, readStoredToken } from './config/api'
+import { hasPermission, hasPharmacistPermission, readAdminPermissions, readPharmacistPermissions } from './config/permissions'
 import './App.css'
 import './components/RoleScreenStyles.css'
 
@@ -96,6 +98,14 @@ const PharmacistBills = lazyWithRetry(() => import('./pages/Pharmacist/Bills'))
 const PharmacistReturns = lazyWithRetry(() => import('./pages/Pharmacist/Returns'))
 const PharmacistReports = lazyWithRetry(() => import('./pages/Pharmacist/Reports'))
 const PharmacistNotifications = lazyWithRetry(() => import('./pages/Pharmacist/Notifications'))
+const PharmacistSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/Settings'))
+const PharmacistAccountSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/AccountSettings'))
+const PharmacistSecuritySettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/SecuritySettings'))
+const PharmacistNotificationSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/NotificationSettings'))
+const PharmacistAppearanceSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/AppearanceSettings'))
+const PharmacistLanguageSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/LanguageSettings'))
+const PharmacistDashboardPreferences = lazyWithRetry(() => import('./pages/Pharmacist/Settings/DashboardPreferences'))
+const PharmacistAboutSettings = lazyWithRetry(() => import('./pages/Pharmacist/Settings/AboutSettings'))
 
 function RouteLoadingFallback() {
   return (
@@ -119,6 +129,33 @@ function RouteLoadingFallback() {
 function AdminPermissionRoute({ module, children }) {
   const permissions = readAdminPermissions()
   return hasPermission(permissions, module, 'view') ? children : <Navigate to="/admin/dashboard" replace />
+}
+
+function PharmacistProtectedRoute({ module = 'Settings', children }) {
+  const token = readStoredToken('pharmacistToken')
+  if (!token || isJwtTokenExpired(token)) {
+    return <Navigate to="/login" replace />
+  }
+  let invalidRole = false
+  try {
+    const rawUser = sessionStorage.getItem('pharmacistUser') || localStorage.getItem('pharmacistUser')
+    if (rawUser) {
+      const user = JSON.parse(rawUser)
+      const role = String(user?.role || '').trim().toLowerCase()
+      if (role && !role.includes('pharmacist')) {
+        invalidRole = true
+      }
+    }
+  } catch {
+    // Ignore malformed optional user metadata when token is valid.
+  }
+  if (invalidRole) {
+    return <Navigate to="/login" replace />
+  }
+  const permissions = readPharmacistPermissions()
+  return hasPharmacistPermission(permissions, module, 'view')
+    ? children
+    : <Navigate to="/pharmacist/dashboard" replace />
 }
 
 function App() {
@@ -202,6 +239,14 @@ function App() {
             <Route path="/pharmacist/payments" element={<Navigate to="/pharmacist/bills" replace />} />
             <Route path="/pharmacist/returns" element={<PharmacistReturns />} />
             <Route path="/pharmacist/reports" element={<PharmacistReports />} />
+            <Route path="/pharmacist/settings" element={<PharmacistProtectedRoute><PharmacistSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/account" element={<PharmacistProtectedRoute><PharmacistAccountSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/security" element={<PharmacistProtectedRoute><PharmacistSecuritySettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/notifications" element={<PharmacistProtectedRoute><PharmacistNotificationSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/appearance" element={<PharmacistProtectedRoute><PharmacistAppearanceSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/language" element={<PharmacistProtectedRoute><PharmacistLanguageSettings /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/preferences" element={<PharmacistProtectedRoute><PharmacistDashboardPreferences /></PharmacistProtectedRoute>} />
+            <Route path="/pharmacist/settings/about" element={<PharmacistProtectedRoute><PharmacistAboutSettings /></PharmacistProtectedRoute>} />
             <Route path="/pharmacist/profile" element={<SuperAdminProfile initialTab="profile" roleType="pharmacist" />} />
             <Route path="/pharmacist/change-password" element={<SuperAdminProfile initialTab="password" roleType="pharmacist" />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />

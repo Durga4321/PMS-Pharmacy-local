@@ -1,7 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useToast } from '../../components/ToastProvider'
-import { changePharmacyAdminPassword, changeSignedInPharmacistPassword, changeSuperAdminPassword, getSuperAdminProfile } from '../../config/api'
 import { hasPermission, readAdminPermissions } from '../../config/permissions'
 import SuperAdminSidebar from './SuperAdminSidebar'
 import SuperAdminTopbar from './SuperAdminTopbar'
@@ -11,6 +9,7 @@ import PharmacistSidebar from '../Pharmacist/PharmacistSidebar'
 import { pharmacistNavigation } from '../Pharmacist/pharmacistNavigation'
 import TopbarNavSearch from '../../components/TopbarNavSearch'
 import UserProfileMenu from '../../components/UserProfileMenu'
+import ChangePasswordForm from '../../components/ChangePasswordForm'
 import './SuperAdminTopbar.css'
 import './SuperAdminProfile.css'
 
@@ -18,22 +17,13 @@ import {
   FaHeartbeat as LuActivity,
   FaArrowLeft as LuArrowLeft,
   FaBell as LuBell,
-  FaCircle as LuCircle,
-  FaCheckCircle as LuCheckCircle,
-  FaEye as LuEye,
-  FaEyeSlash as LuEyeOff,
   FaKey as LuKeyRound,
-  FaLock as LuLock,
   FaSignOutAlt as LuLogOut,
   FaEnvelope as LuMail,
   FaShieldAlt as LuShieldCheck,
   FaStethoscope as LuStethoscope,
   FaUserCircle as LuUserRound,
 } from 'react-icons/fa'
-
-function Icon({ children }) {
-  return <svg className="profile-topbar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
-}
 
 function readStoredUser(key) {
   const value = sessionStorage.getItem(key) || localStorage.getItem(key)
@@ -48,29 +38,11 @@ function readStoredUser(key) {
 export default function SuperAdminProfile({ initialTab = 'profile', roleType = 'super-admin' }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const { showToast } = useToast()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [tab, setTab] = useState(initialTab)
-  const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
-  const [errors, setErrors] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
-  const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false)
-  const [showNewPassword, setShowNewPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const isPharmacyAdmin = roleType === 'pharmacy-admin'
   const isPharmacist = roleType === 'pharmacist'
-  const [profileUser, setProfileUser] = useState(null)
 
-  const hasMinLength = form.newPassword.length >= 8
-  const hasUpper = /[A-Z]/.test(form.newPassword)
-  const hasLower = /[a-z]/.test(form.newPassword)
-  const hasNumber = /[0-9]/.test(form.newPassword)
-  const hasSpecial = /[^A-Za-z0-9]/.test(form.newPassword)
-
-  const routeTab = searchParams.get('tab') === 'password' ? 'password' : initialTab
-
-  useEffect(() => setTab(routeTab), [routeTab])
+  const tab = searchParams.get('tab') === 'password' ? 'password' : initialTab
 
   const user = readStoredUser(
     isPharmacist ? 'pharmacistUser' : isPharmacyAdmin ? 'pharmacyAdminUser' : 'superAdminUser'
@@ -99,72 +71,6 @@ export default function SuperAdminProfile({ initialTab = 'profile', roleType = '
     }
     return []
   }, [isPharmacist, isPharmacyAdmin])
-
-  function validateField(fieldName, value, compareValue = '') {
-    if (!value) return 'Please fill the box.'
-    if (fieldName === 'newPassword') {
-      if (value.length < 8) return 'Password must be at least 8 characters.'
-      if (!/[A-Z]/.test(value)) return 'At least 1 uppercase letter.'
-      if (!/[a-z]/.test(value)) return 'At least 1 lowercase letter.'
-      if (!/[0-9]/.test(value)) return 'At least 1 number.'
-      if (!/[^A-Za-z0-9]/.test(value)) return 'At least 1 special character.'
-    }
-    if (fieldName === 'confirmPassword' && value !== compareValue) {
-      return 'Passwords do not match.'
-    }
-    return ''
-  }
-
-  async function updatePassword(event) {
-    event.preventDefault()
-    setSubmitted(true)
-
-    const curErr = validateField('currentPassword', form.currentPassword)
-    const newErr = validateField('newPassword', form.newPassword)
-    const confErr = validateField('confirmPassword', form.confirmPassword, form.newPassword)
-
-    setErrors({
-      currentPassword: curErr,
-      newPassword: newErr,
-      confirmPassword: confErr
-    })
-
-    if (curErr || newErr || confErr) {
-      return
-    }
-
-    setLoading(true)
-    try {
-      const activeRole = isPharmacist
-        ? 'pharmacist'
-        : isPharmacyAdmin
-        ? 'pharmacy-admin'
-        : (sessionStorage.getItem('pharmacyAdminToken') || localStorage.getItem('pharmacyAdminToken'))
-        ? 'pharmacy-admin'
-        : (sessionStorage.getItem('pharmacistToken') || localStorage.getItem('pharmacistToken'))
-        ? 'pharmacist'
-        : 'super-admin'
-
-      const changePassword = activeRole === 'pharmacist'
-        ? changeSignedInPharmacistPassword
-        : activeRole === 'pharmacy-admin'
-        ? changePharmacyAdminPassword
-        : changeSuperAdminPassword
-
-      await changePassword({
-        currentPassword: form.currentPassword.trim(),
-        newPassword: form.newPassword.trim(),
-      })
-      showToast('Password changed successfully.')
-      setForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
-      setSubmitted(false)
-      setErrors({ currentPassword: '', newPassword: '', confirmPassword: '' })
-    } catch (error) {
-      showToast(error?.message || 'Failed to update password. Please verify your current password.', 'error')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   function logout() {
     const keys = isPharmacyAdmin
@@ -301,7 +207,7 @@ export default function SuperAdminProfile({ initialTab = 'profile', roleType = '
                 <span>Staff Controls</span>
               </div>
 
-              <button type="button" className={`profile-tab-btn ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setTab('profile'); navigate(profilePath) }} title="View staff medical profile">
+              <button type="button" className={`profile-tab-btn ${tab === 'profile' ? 'active' : ''}`} onClick={() => navigate(profilePath)} title="View staff medical profile">
                 <LuStethoscope size={18} />
                 <span className="profile-tab-text">
                   <strong>My Profile</strong>
@@ -310,7 +216,7 @@ export default function SuperAdminProfile({ initialTab = 'profile', roleType = '
                 {tab === 'profile' ? <span className="profile-tab-indicator" /> : null}
               </button>
 
-              <button type="button" className={`profile-tab-btn ${tab === 'password' ? 'active' : ''}`} onClick={() => { setTab('password'); navigate(passwordPath) }} title="Update access password">
+              <button type="button" className={`profile-tab-btn ${tab === 'password' ? 'active' : ''}`} onClick={() => navigate(passwordPath)} title="Update access password">
                 <LuKeyRound size={18} />
                 <span className="profile-tab-text">
                   <strong>Change Password</strong>
@@ -377,175 +283,7 @@ export default function SuperAdminProfile({ initialTab = 'profile', roleType = '
                   </div>
                 </div>
               ) : (
-                <form onSubmit={updatePassword} noValidate className="profile-form-hospital">
-                  <div className="profile-panel-header">
-                    <div className="profile-panel-title-wrap">
-                      <div className="profile-panel-icon-badge badge--security"><LuKeyRound size={20} /></div>
-                      <div>
-                        <h3>Hospital Security Credentials</h3>
-                        <p>Update access key with HIPAA &amp; NABH compliant standards</p>
-                      </div>
-                    </div>
-                    <span className="profile-security-badge"><LuShieldCheck size={13} /> Encrypted Hospital Vault</span>
-                  </div>
-
-                  <label className="profile-field-label">
-                    <span className="field-label-text"><LuKeyRound size={14} className="field-label-icon" /> Current Password</span>
-                    <div className="profile-password-field">
-                      <input
-                        type={showCurrentPassword ? 'text' : 'password'}
-                        value={form.currentPassword}
-                        minLength={8}
-                        required
-                        placeholder="Enter current password..."
-                        autoComplete="current-password"
-                        onChange={(event) => {
-                          const val = event.target.value
-                          setForm((prev) => ({ ...prev, currentPassword: val }))
-                          if (submitted) {
-                            setErrors((prev) => ({ ...prev, currentPassword: validateField('currentPassword', val) }))
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="profile-password-toggle profile-lens-toggle"
-                        onClick={() => setShowCurrentPassword((prev) => !prev)}
-                        aria-label={showCurrentPassword ? 'Hide current password' : 'Show current password'}
-                        title={showCurrentPassword ? 'Hide password' : 'Show password'}
-                      >
-                        <span className="profile-lens-rim">
-                          {showCurrentPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
-                        </span>
-                      </button>
-                    </div>
-                    {submitted && errors.currentPassword ? <span className="field-error-msg">{errors.currentPassword}</span> : null}
-                  </label>
-
-                  <label className="profile-field-label">
-                    <span className="field-label-text"><LuKeyRound size={14} className="field-label-icon" /> New Password</span>
-                    <div className="profile-password-field">
-                      <input
-                        type={showNewPassword ? 'text' : 'password'}
-                        value={form.newPassword}
-                        minLength={8}
-                        required
-                        placeholder="Enter strong new password..."
-                        autoComplete="new-password"
-                        onChange={(event) => {
-                          const val = event.target.value
-                          setForm((prev) => ({ ...prev, newPassword: val }))
-                          if (submitted) {
-                            setErrors((prev) => ({
-                              ...prev,
-                              newPassword: validateField('newPassword', val),
-                              confirmPassword: validateField('confirmPassword', prev.confirmPassword, val),
-                            }))
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="profile-password-toggle profile-lens-toggle"
-                        onClick={() => setShowNewPassword((prev) => !prev)}
-                        aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
-                        title={showNewPassword ? 'Hide password' : 'Show password'}
-                      >
-                        <span className="profile-lens-rim">
-                          {showNewPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
-                        </span>
-                      </button>
-                    </div>
-                    <ul className="profile-password-requirements" aria-label="Password requirements">
-                      <li className={hasMinLength ? 'met' : ''}>
-                        <span className={`requirement-vital-indicator ${hasMinLength ? 'met' : ''}`}>
-                          {hasMinLength ? <LuCheckCircle size={15} /> : <LuCircle size={15} />}
-                        </span>
-                        <span>Minimum 8 characters</span>
-                      </li>
-                      <li className={hasUpper ? 'met' : ''}>
-                        <span className={`requirement-vital-indicator ${hasUpper ? 'met' : ''}`}>
-                          {hasUpper ? <LuCheckCircle size={15} /> : <LuCircle size={15} />}
-                        </span>
-                        <span>At least 1 uppercase letter (A-Z)</span>
-                      </li>
-                      <li className={hasLower ? 'met' : ''}>
-                        <span className={`requirement-vital-indicator ${hasLower ? 'met' : ''}`}>
-                          {hasLower ? <LuCheckCircle size={15} /> : <LuCircle size={15} />}
-                        </span>
-                        <span>At least 1 lowercase letter (a-z)</span>
-                      </li>
-                      <li className={hasNumber ? 'met' : ''}>
-                        <span className={`requirement-vital-indicator ${hasNumber ? 'met' : ''}`}>
-                          {hasNumber ? <LuCheckCircle size={15} /> : <LuCircle size={15} />}
-                        </span>
-                        <span>At least 1 number (0-9)</span>
-                      </li>
-                      <li className={hasSpecial ? 'met' : ''}>
-                        <span className={`requirement-vital-indicator ${hasSpecial ? 'met' : ''}`}>
-                          {hasSpecial ? <LuCheckCircle size={15} /> : <LuCircle size={15} />}
-                        </span>
-                        <span>At least 1 special character (@, #, $, %, etc.)</span>
-                      </li>
-                    </ul>
-                  </label>
-
-                  <label className="profile-field-label">
-                    <span className="field-label-text"><LuKeyRound size={14} className="field-label-icon" /> Confirm Password</span>
-                    <div className="profile-password-field">
-                      <input
-                        type={showConfirmPassword ? 'text' : 'password'}
-                        value={form.confirmPassword}
-                        minLength={8}
-                        required
-                        placeholder="Confirm new password..."
-                        autoComplete="new-password"
-                        onChange={(event) => {
-                          const val = event.target.value
-                          setForm((prev) => ({ ...prev, confirmPassword: val }))
-                          if (submitted) {
-                            setErrors((prev) => ({ ...prev, confirmPassword: validateField('confirmPassword', val, prev.newPassword) }))
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="profile-password-toggle profile-lens-toggle"
-                        onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                        title={showConfirmPassword ? 'Hide password' : 'Show password'}
-                      >
-                        <span className="profile-lens-rim">
-                          {showConfirmPassword ? <LuEye size={17} /> : <LuEyeOff size={17} />}
-                        </span>
-                      </button>
-                    </div>
-                    {submitted && errors.confirmPassword ? <span className="field-error-msg">{errors.confirmPassword}</span> : null}
-                  </label>
-
-                  <div className="profile-form-actions">
-                    <button
-                      type="button"
-                      className="profile-cancel-btn"
-                      onClick={() => {
-                        setForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
-                        setErrors({ currentPassword: '', newPassword: '', confirmPassword: '' })
-                        setSubmitted(false)
-                      }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="profile-save"
-                      disabled={loading}
-                      title="Update Password"
-                    >
-                      <LuLock size={16} />
-                      <span>{loading ? 'Updating Password...' : 'Update Password'}</span>
-                    </button>
-                  </div>
-                </form>
+                <ChangePasswordForm roleType={roleType} />
               )}
             </div>
           </div>

@@ -12,6 +12,7 @@ import {
   readStoredToken
 } from '../../config/api'
 import { applyReturnedInventory, returnList } from './returnsModel'
+import { getPharmacistDashboardPreferences } from './Settings/pharmacistSettingsStorage'
 import '../Admin/Medicines.css'
 
 function getName(item) {
@@ -98,6 +99,21 @@ export default function PharmacistMedicines() {
   const [dosageFilter, setDosageFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [currentPage, setCurrentPage] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(() => getPharmacistDashboardPreferences().itemsPerPage)
+
+  useEffect(() => {
+    function syncPrefs() {
+      const nextSize = getPharmacistDashboardPreferences().itemsPerPage
+      setItemsPerPage(nextSize)
+      setCurrentPage(1)
+    }
+    window.addEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+    window.addEventListener('storage', syncPrefs)
+    return () => {
+      window.removeEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+      window.removeEventListener('storage', syncPrefs)
+    }
+  }, [])
 
   // View Modal state
   const [viewingMedicine, setViewingMedicine] = useState(null)
@@ -285,13 +301,13 @@ export default function PharmacistMedicines() {
     })
   }, [branchMedicines, deferredQuery, apiError])
 
-  const MEDICINES_PAGE_SIZE = 10
+  const MEDICINES_PAGE_SIZE = itemsPerPage || 10
   const totalPages = Math.max(1, Math.ceil(filteredMedicines.length / MEDICINES_PAGE_SIZE))
   const safePage = Math.min(Math.max(1, currentPage), totalPages)
   const startIndex = (safePage - 1) * MEDICINES_PAGE_SIZE
   const paginatedMedicines = useMemo(
     () => filteredMedicines.slice(startIndex, startIndex + MEDICINES_PAGE_SIZE),
-    [filteredMedicines, startIndex]
+    [filteredMedicines, startIndex, MEDICINES_PAGE_SIZE]
   )
   const endIndex = Math.min(startIndex + paginatedMedicines.length, filteredMedicines.length)
 

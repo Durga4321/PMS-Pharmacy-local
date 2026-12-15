@@ -4,6 +4,7 @@ import AuthLayout from '../components/AuthLayout'
 import { useToast } from '../components/ToastProvider'
 import { getPharmacistAssignmentStatus, getPharmacyAdminAssignmentStatus, getPharmacyAdminAuthPermissions, loginUnifiedAuth } from '../config/api'
 import { permissionSource } from '../config/permissions'
+import { getPharmacistDashboardPreferences } from './Pharmacist/Settings/pharmacistSettingsStorage'
 
 const loginFlows = [
   {
@@ -328,8 +329,11 @@ function Login() {
 
       safeSetItem(storage, flow.userKey, JSON.stringify(compactUser(storedUser)))
 
+      const targetDashboard = flow.role === 'pharmacist'
+        ? (getPharmacistDashboardPreferences().defaultLandingPage || flow.dashboardPath)
+        : flow.dashboardPath
       showToast('Welcome back to your dashboard.', 'success', response?.message || loginData?.message || 'Login successful')
-      navigate(flow.dashboardPath, { replace: true })
+      navigate(targetDashboard, { replace: true })
     } catch (loginError) {
       clearAuthSession()
       setError(loginError.message)

@@ -19,6 +19,7 @@ import { useNotificationCount } from '../../services/notificationManager'
 import { useToast } from '../../components/ToastProvider'
 import PharmacistLayout from './PharmacistLayout'
 import DashboardGreetingCard from '../../components/DashboardGreetingCard'
+import { getPharmacistDashboardPreferences } from './Settings/pharmacistSettingsStorage'
 import {
   buildLivePrescriptionQueue,
   isFinishedQueueStatus,
@@ -111,6 +112,19 @@ export default function Dashboard() {
   const lastSyncRef = useRef(0)
   const isReloadingRef = useRef(false)
   const location = useLocation()
+  const [dashboardPrefs, setDashboardPrefs] = useState(getPharmacistDashboardPreferences)
+
+  useEffect(() => {
+    function syncPrefs() {
+      setDashboardPrefs(getPharmacistDashboardPreferences())
+    }
+    window.addEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+    window.addEventListener('storage', syncPrefs)
+    return () => {
+      window.removeEventListener('pms:pharmacist-preferences-updated', syncPrefs)
+      window.removeEventListener('storage', syncPrefs)
+    }
+  }, [])
 
   // Dispense modal state
   const [dispenseModalOpen, setDispenseModalOpen] = useState(false)
@@ -183,20 +197,22 @@ export default function Dashboard() {
     const onVisibility = () => syncLiveQueue(false)
     const onLiveUpdate = () => syncLiveQueue(true)
 
-    const timer = window.setInterval(() => syncLiveQueue(true), 30000)
+    const timer = dashboardPrefs.autoRefreshDashboard
+      ? window.setInterval(() => syncLiveQueue(true), 30000)
+      : null
     window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pms:prescriptions-updated', onLiveUpdate)
     window.addEventListener('pms:dispensing-updated', onLiveUpdate)
 
     return () => {
-      window.clearInterval(timer)
+      if (timer) window.clearInterval(timer)
       window.removeEventListener('focus', onFocus)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pms:prescriptions-updated', onLiveUpdate)
       window.removeEventListener('pms:dispensing-updated', onLiveUpdate)
     }
-  }, [dispenseModalOpen, reloadDashboard])
+  }, [dispenseModalOpen, reloadDashboard, dashboardPrefs.autoRefreshDashboard])
 
   useEffect(() => {
     function handleNotificationsUpdated(e) {
@@ -384,7 +400,9 @@ export default function Dashboard() {
 
   return <PharmacistLayout activeLabel="Dashboard" title="Pharmacist Dashboard">
     <div className="pd-dashboard">
-      <DashboardGreetingCard role="Pharmacist" name={pharmacistName} subtitle="Your daily dispensing and pharmacy overview" />
+      {dashboardPrefs.showGreetingCard ? (
+        <DashboardGreetingCard role="Pharmacist" name={pharmacistName} subtitle="Your daily dispensing and pharmacy overview" />
+      ) : null}
       <header className="pd-heading">
         <span className={`pd-sync${errors.some(Boolean) ? ' is-warning' : ''}`}>{loading || refreshing ? 'Syncing…' : errors.some(Boolean) ? 'Some data unavailable' : 'Live data'}</span>
         <div className="pd-heading-actions" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -397,7 +415,9 @@ export default function Dashboard() {
       {errors[0] && !errors[0].includes('Access denied') && <div className="pd-banner" role="alert">Dashboard summary: {errors[0]}</div>}
       <div className="pd-metrics">{metrics.map(([icon, label, value]) => <article className="pd-metric" key={label}><span className="pd-icon"><Icon name={icon} /></span><div><p>{label}</p><strong>{loading ? '…' : count(value)}</strong><small>{value === undefined ? 'Not provided by the server' : 'Current live records'}</small></div></article>)}</div>
 
-      <nav className="pd-action-cards" aria-label="Quick actions">{[['dispense', 'Dispense & Billing', 'dispensing'], ['stock', 'Check medicine stock', 'medicines'], ['bill', 'Manage bills', 'bills'], ['bell', 'Admin Notifications', 'notifications']].map(([icon, label, path]) => <Link key={path} to={`/pharmacist/${path}`}><Icon name={icon} />{label}{path === 'notifications' && unreadNotifCount > 0 ? <span className="sidebar-unread-badge" style={{ marginLeft: '6px' }}>{unreadNotifCount}</span> : null}</Link>)}</nav>
+      {dashboardPrefs.showQuickActions ? (
+        <nav className="pd-action-cards" aria-label="Quick actions">{[['dispense', 'Dispense & Billing', 'dispensing'], ['stock', 'Check medicine stock', 'medicines'], ['bill', 'Manage bills', 'bills'], ['bell', 'Admin Notifications', 'notifications']].map(([icon, label, path]) => <Link key={path} to={`/pharmacist/${path}`}><Icon name={icon} />{label}{path === 'notifications' && unreadNotifCount > 0 ? <span className="sidebar-unread-badge" style={{ marginLeft: '6px' }}>{unreadNotifCount}</span> : null}</Link>)}</nav>
+      ) : null}
       <div className="pd-main-row">
         <Panel title="Prescription Queue" icon="prescription" to="/pharmacist/dispensing">
           <div className="pd-queue-tools">
@@ -437,7 +457,7 @@ export default function Dashboard() {
                     <tr key={row.__queueKey || text(field(row, ['prescriptionId', 'id']), String(index))}>
                       <td>{text(row.displayId ?? field(row, ['prescriptionId', 'externalPrescriptionId', 'id']))}</td>
                       <td>{text(field(row, ['patientName', 'patient.name', 'patient.fullName']))}</td>
-                      <td><span className={urgent(row) ? 'pd-pill pd-urgent' : 'pd-pill'}>{text(field(row, ['priority', 'urgency']))}</span></td>
+                      <td><span className={urgent(row) && dashboardPrefs.highlightUrgentAlerts ? 'pd-pill pd-urgent' : 'pd-pill'}>{text(field(row, ['priority', 'urgency']))}</span></td>
                       <td>{formatTime(field(row, ['createdAt', 'prescriptionDate', 'dispensedAt', 'date']))}</td>
                       <td><span className="pd-pill">{statusOf(row)}</span></td>
                       <td>
@@ -528,7 +548,12 @@ export default function Dashboard() {
             )}
           </Panel>
 
-          <Panel title="Needs Attention" icon="alert" to="/pharmacist/medicines">
+          <Panel
+            title="Needs Attention"
+            icon="alert"
+            to="/pharmacist/medicines"
+            badge={dashboardPrefs.highlightUrgentAlerts && alerts.length > 0 ? `${alerts.length} alerts` : null}
+          >
             {alerts.slice(0, 4).map((alert, index) => (
               <Link className="pd-alert-row" key={index} to="/pharmacist/medicines">
                 <span className="pd-icon"><Icon name="alert" /></span>
